@@ -2,6 +2,15 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
+    // Hobby includes 5,000 image transformations a month. A cached image is
+    // transformed again once its TTL runs out, and the TTL is the larger of the
+    // source's max-age and this value. The logo-stamped photos from
+    // /api/watermark send max-age=86400, so each size was re-transformed every
+    // day. Product photo URLs change when a photo is replaced (Cloudinary
+    // versions, and the stamped URL encodes the source URL), so a month is safe.
+    // A photo replaced in place under the same file name can be refreshed by
+    // purging it from the Vercel CDN cache.
+    minimumCacheTTL: 2678400, // 31 days
     remotePatterns: [
       { protocol: "https", hostname: "res.cloudinary.com" },
       { protocol: "https", hostname: "images.unsplash.com" },
