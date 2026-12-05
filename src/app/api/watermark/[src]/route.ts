@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import sharp from "sharp";
-import { canWatermark } from "@/lib/watermark";
+import { canWatermark, WATERMARK_WIDTHS } from "@/lib/watermark";
 
 // Serves a product photo with the MP MedPharma logo stamped in its bottom-right
 // corner. The path segment is the original image's URL, base64url-encoded (see
@@ -56,6 +56,14 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ src:
   const url = sourceUrl(src, origin);
   if (!url) return NextResponse.json({ error: "Image not allowed" }, { status: 400 });
 
+  // ?w= comes from watermarkLoader: serve the photo at that width so <Image>
+  // can skip Vercel's Image Optimization. Without it, the full 2000px stamp.
+  const wParam = req.nextUrl.searchParams.get("w");
+  const outWidth = wParam === null ? null : Number(wParam);
+  if (outWidth !== null && !WATERMARK_WIDTHS.includes(outWidth)) {
+    return NextResponse.json({ error: "Unsupported width" }, { status: 400 });
+  }
+
   try {
     const [original, logo] = await Promise.all([fetchBytes(url), getLogo(origin)]);
     if (!original) return NextResponse.json({ error: "Image not found" }, { status: 404 });
@@ -106,16 +114,20 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ src:
       .png()
       .toBuffer();
 
-    const stamped = await sharp(base)
-      .composite([{ input: faded, left, top }])
-      .webp({ quality: 88 })
-      .toBuffer();
+    // Stamp at full size, then scale the result, so the logo keeps the same
+    // proportions at every width (a small photo doesn't get an oversized logo).
+    const full = sharp(base).composite([{ input: faded, left, top }]);
+    const stamped =
+      outWidth !== null && outWidth < width
+        ? await sharp(await full.png().toBuffer()).resize({ width: outWidth }).webp({ quality: 80 }).toBuffer()
+        : await full.webp({ quality: 88 }).toBuffer();
 
     return new NextResponse(new Uint8Array(stamped), {
       headers: {
         "Content-Type": "image/webp",
         // The same source URL always stamps to the same image (Cloudinary URLs
-        // change when a photo is replaced), so let the CDN keep it.
+        // change when a photo is replaced), so let the CDN keep it. Each ?w=
+        // width is its own cache entry.
         "Cache-Control": "public, max-age=86400, s-maxage=31536000, stale-while-revalidate=86400",
       },
     });
