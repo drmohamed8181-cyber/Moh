@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { NextRequest, NextResponse } from "next/server";
 import sharp from "sharp";
 import { canWatermark, WATERMARK_WIDTHS } from "@/lib/watermark";
@@ -26,9 +28,28 @@ async function fetchBytes(url: URL): Promise<Buffer | null> {
   return buf.length > MAX_SOURCE_BYTES ? null : buf;
 }
 
+// This site's own files (the logo, photos in public/) are read from disk:
+// next.config.ts bundles public/devices and public/brand with this route.
+// Fetching them over HTTP from our own origin fails on preview deployments,
+// whose protection answers the server's request with a login page, and costs
+// a round trip in production. The HTTP fetch stays as a fallback.
+async function readSiteFile(src: string): Promise<Buffer | null> {
+  if (!src.startsWith("/") || src.startsWith("//") || src.includes("..")) return null;
+  try {
+    const buf = await readFile(path.join(process.cwd(), "public", decodeURIComponent(src)));
+    return buf.length > MAX_SOURCE_BYTES ? null : buf;
+  } catch {
+    return null;
+  }
+}
+
+async function loadBytes(src: string, url: URL): Promise<Buffer | null> {
+  return (await readSiteFile(src)) ?? fetchBytes(url);
+}
+
 function getLogo(origin: string): Promise<Buffer> {
   if (!logoPromise) {
-    logoPromise = fetchBytes(new URL(LOGO_PATH, origin)).then((buf) => {
+    logoPromise = loadBytes(LOGO_PATH, new URL(LOGO_PATH, origin)).then((buf) => {
       if (!buf) throw new Error("Watermark logo unavailable");
       return buf;
     });
@@ -65,7 +86,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ src:
   }
 
   try {
-    const [original, logo] = await Promise.all([fetchBytes(url), getLogo(origin)]);
+    const [original, logo] = await Promise.all([loadBytes(src, url), getLogo(origin)]);
     if (!original) return NextResponse.json({ error: "Image not found" }, { status: 404 });
 
     const { data: base, info } = await sharp(original)

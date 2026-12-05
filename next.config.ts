@@ -22,6 +22,8 @@ const nextConfig: NextConfig = {
   // src/app/catalog/[file]/route.ts), so those files ship with that function.
   outputFileTracingIncludes: {
     "/catalog/*": ["./public/devices/**/*", "./public/brand/**/*"],
+    // Same for the logo stamp route (src/app/api/watermark/[src]/route.ts).
+    "/api/watermark/*": ["./public/devices/**/*", "./public/brand/**/*"],
   },
   // Vercel Functions run on glibc Linux x64, so sharp only needs
   // @img/sharp-linux-x64. The musl and WebAssembly builds npm also installs
