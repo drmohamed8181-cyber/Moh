@@ -40,6 +40,20 @@ export function watermarkedSrc(src: string): string {
   return `/api/watermark/${encoded}`;
 }
 
+// Widths the stamped-photo route will produce: Next's default deviceSizes and
+// imageSizes, the only widths <Image> asks a loader for. Fixing the list keeps
+// the route from resizing to any width someone puts in a URL.
+export const WATERMARK_WIDTHS = [16, 32, 48, 64, 96, 128, 256, 384, 640, 750, 828, 1080, 1200, 1920, 2048, 3840];
+
+// <Image> loader for stamped photos. The watermark route already resizes and
+// compresses with sharp, so it serves each width itself and Vercel's Image
+// Optimization isn't involved: stamped photos use none of the Hobby plan's
+// 5,000 monthly image transformations, and the CDN keeps every width for a
+// year. Unstamped photos keep the default loader.
+export function watermarkLoader({ src, width }: { src: string; width: number }): string {
+  return `${src}?w=${width}`;
+}
+
 // Photos named as a manufacturer's official images (e.g.
 // "Zeiss-Cirrus-OCT-5000-Official-HD.jpg") aren't ours to brand, so the admin
 // warns before stamping them and "stamp all" leaves them out.

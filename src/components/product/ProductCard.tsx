@@ -9,7 +9,7 @@ import { Mail, Heart } from "lucide-react";
 import { toast } from "sonner";
 import { buildInquiryHref, formatPrice } from "@/lib/utils";
 import { useWishlistStore } from "@/store/wishlistStore";
-import { watermarkedSrc } from "@/lib/watermark";
+import { watermarkedSrc, watermarkLoader } from "@/lib/watermark";
 
 interface Product {
   id: string;
@@ -57,6 +57,7 @@ export default function ProductCard({ product }: { product: Product }) {
             <Image
               src={mainImage}
               alt={product.name}
+              loader={stamped ? watermarkLoader : undefined}
               fill
               sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
               className="object-contain p-6 group-hover:scale-105 transition-transform duration-500"

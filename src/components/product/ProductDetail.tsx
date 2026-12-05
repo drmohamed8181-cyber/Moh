@@ -9,7 +9,7 @@ import { Mail, Heart, Shield, Truck, RotateCcw, ChevronRight, ZoomIn, CheckCircl
 import { toast } from "sonner";
 import { buildInquiryHref, formatPrice } from "@/lib/utils";
 import { useWishlistStore } from "@/store/wishlistStore";
-import { watermarkedSrc } from "@/lib/watermark";
+import { watermarkedSrc, watermarkLoader } from "@/lib/watermark";
 import NotifyMeButton from "@/components/product/NotifyMeButton";
 
 interface Product {
@@ -49,6 +49,12 @@ export default function ProductDetail({ product }: { product: Product }) {
   const [stampFailed, setStampFailed] = useState(false);
   const stamped = Boolean(product.watermark && !stampFailed);
   const images = stamped ? product.images.map(watermarkedSrc) : product.images;
+  // Stamped photos are sized by the watermark route (no Vercel image
+  // transformations), with sizes so the browser asks for the width it shows.
+  // Unstamped photos keep their current URLs: new widths for those would each
+  // be a new transformation.
+  const mainImageProps = stamped ? { loader: watermarkLoader, sizes: "(min-width: 1024px) 50vw, 100vw" } : {};
+  const thumbImageProps = stamped ? { loader: watermarkLoader, sizes: "80px" } : {};
 
   const handleWishlistClick = () => {
     if (!session?.user) {
@@ -99,6 +105,7 @@ export default function ProductDetail({ product }: { product: Product }) {
                   alt={product.name}
                   fill
                   className="object-contain p-8"
+                  {...mainImageProps}
                   priority
                   onError={stamped ? () => setStampFailed(true) : undefined}
                 />
@@ -135,7 +142,7 @@ export default function ProductDetail({ product }: { product: Product }) {
                       selectedImage === i ? "border-primary-600" : "border-gray-200 hover:border-primary-300"
                     }`}
                   >
-                    <Image src={img} alt={`${product.name} ${i + 1}`} fill className="object-contain p-1" />
+                    <Image src={img} alt={`${product.name} ${i + 1}`} fill className="object-contain p-1" {...thumbImageProps} />
                   </button>
                 ))}
               </div>

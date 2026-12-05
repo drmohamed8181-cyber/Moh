@@ -5,8 +5,9 @@ const nextConfig: NextConfig = {
     // Hobby includes 5,000 image transformations a month. A cached image is
     // transformed again once its TTL runs out, and the TTL is the larger of the
     // source's max-age and this value. The logo-stamped photos from
-    // /api/watermark send max-age=86400, so each size was re-transformed every
-    // day. Product photo URLs change when a photo is replaced (Cloudinary
+    // /api/watermark sent max-age=86400, so each size was re-transformed every
+    // day; those now bypass Image Optimization entirely (watermarkLoader in
+    // src/lib/watermark.ts) and this TTL covers the unstamped photos. Product photo URLs change when a photo is replaced (Cloudinary
     // versions, and the stamped URL encodes the source URL), so a month is safe.
     // A photo replaced in place under the same file name can be refreshed by
     // purging it from the Vercel CDN cache.
@@ -21,6 +22,8 @@ const nextConfig: NextConfig = {
   // src/app/catalog/[file]/route.ts), so those files ship with that function.
   outputFileTracingIncludes: {
     "/catalog/*": ["./public/devices/**/*", "./public/brand/**/*"],
+    // Same for the logo stamp route (src/app/api/watermark/[src]/route.ts).
+    "/api/watermark/*": ["./public/devices/**/*", "./public/brand/**/*"],
   },
   // Vercel Functions run on glibc Linux x64, so sharp only needs
   // @img/sharp-linux-x64. The musl and WebAssembly builds npm also installs
