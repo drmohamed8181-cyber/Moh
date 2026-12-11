@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import ContactSection from "@/components/home/ContactSection";
-import { getSiteSettings } from "@/lib/publicData";
+import { getSiteSettings, publicContactSettings } from "@/lib/publicData";
 
 // Settings come from a cached, tag-invalidated read, so the admin settings
 // route still makes an edit appear immediately.
@@ -24,7 +24,7 @@ export default async function ContactPage() {
         </div>
       </div>
 
-      <ContactSection settings={settings} />
+      <ContactSection settings={publicContactSettings(settings)} />
     </div>
   );
 }
