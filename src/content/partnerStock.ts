@@ -12,7 +12,7 @@
 // Changes reach the site on the next deploy; cached pages catch up within an
 // hour, or at once after any product is saved in the admin.
 
-export const PARTNER_STOCK_UPDATED = "2026-11-12 (Laser Locators distributor list, mid-November 2026)";
+export const PARTNER_STOCK_UPDATED = "2026-12-10 (Laser Locators distributor list, early December 2026)";
 
 // Our product slugs for every unit on that list. Slugs rather than the
 // partner's wording, because the matcher treats one entry's words being a
@@ -23,7 +23,6 @@ export const PARTNER_STOCK: string[] = [
   "alcon-active-sentry-centurion-handpiece-refurbished",
   "alcon-centurion-vision-system",
   "alcon-constellation-vision-system",
-  "alcon-luxor-lx3-microscope",
   "alcon-ozil-handpiece-for-centurion-infiniti-refurbished",
   "alcon-purepoint-532-lio",
   "alcon-vario-topolyzer",
@@ -35,18 +34,14 @@ export const PARTNER_STOCK: string[] = [
   "amo-visx-s4-ir-excimer-3xxx-sn",
   "amo-visx-s4-ir-excimer-5xxx-sn",
   "bausch-lomb-hansatome-microkeratome",
-  "bausch-lomb-stellaris-pc-w-laser",
   "bausch-lomb-stellaris-phaco-handpiece-refurbished",
   "bausch-lomb-zyoptix-xp-microkeratome",
-  "bausch-lomb-zyoptix-xp-microkeratome-system-complete",
   "coherent-aura-yag-laser",
   "coherent-lumenis-opal-pdt-laser",
   "cso-900-series-slit-lamp",
   "dexta-patient-bed-for-nidek-ec-5000",
   "dexta-patient-bed-for-visx-s4-ir",
-  "ellex-eye-prime-b-scan-ubm-ultrasound",
   "ellex-solitaire-lio-indirect-ophthalmoscope",
-  "ellex-solo-slt-laser",
   "ellex-super-q-yag-laser",
   "ellex-tango-slt-yag-laser",
   "ellex-ultra-q-reflex-yag-laser",
@@ -74,6 +69,7 @@ export const PARTNER_STOCK: string[] = [
   "lumenis-selecta-duet-slt-yag-laser-gen-2",
   "lumenis-selecta-ii-slt-laser",
   "lumenis-selecta-smart-duet-slt-yag",
+  "moria-epi-k-handpiece-metal-ring",
   "moria-evolution-3-microkeratome-console",
   "moria-evolution-3e-microkeratome-console",
   "moria-m2-metal-head-size-130",
@@ -84,10 +80,10 @@ export const PARTNER_STOCK: string[] = [
   "nidek-yc-1800-yag-laser",
   "scican-statim-2000-g4-sterilizer-new",
   "scican-statim-5000-g4-sterilizer-new",
+  "sonomed-vupad-a-scan",
   "topcon-pascal-streamline-532-pattern-scanning-laser",
   "zeiss-atlas-500-corneal-topographer",
   "zeiss-atlas-9000-topographer-windows-10",
-  "zeiss-atlas-9000-topographer-windows-11",
   "zeiss-atlas-9000-topographer-windows-xp",
   "zeiss-cirrus-oct-4000-quad-core",
   "zeiss-cirrus-oct-500",
