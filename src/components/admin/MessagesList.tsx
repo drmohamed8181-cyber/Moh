@@ -484,7 +484,7 @@ export default function MessagesList({ initialMessages, customers }: { initialMe
           <span className={cn("text-xs", filter === t.value ? "text-white/70" : "text-gray-400")}>{counts[t.value]}</span>
         </button>
       ))}
-      <span className="ml-auto text-sm text-gray-500">{unread} unread</span>
+      <span className={cn("ml-auto text-sm", unread > 0 ? "px-2.5 py-0.5 rounded-full bg-amber-500 text-white font-bold" : "text-gray-500")}>{unread} unread</span>
     </div>
     <div className="bg-white rounded-2xl border overflow-hidden">
     {visible.length === 0 && (
@@ -494,22 +494,35 @@ export default function MessagesList({ initialMessages, customers }: { initialMe
       {visible.map((msg) => {
         const isOpen = openId === msg.id;
         return (
-          <div key={msg.id} className={!msg.isRead ? "bg-blue-50/50" : ""}>
+          <div
+            key={msg.id}
+            className={!msg.isRead ? "bg-amber-50 border-l-[6px] border-amber-500" : "border-l-[6px] border-transparent"}
+          >
             {/* A div, not a button, so the name, email and message text can be selected and copied. */}
             <div
               onClick={() => {
                 if (window.getSelection()?.toString()) return;
                 handleToggle(msg);
               }}
-              className="w-full flex gap-4 p-5 hover:bg-gray-50 text-left cursor-pointer select-text"
+              className={cn(
+                "w-full flex gap-4 p-5 text-left cursor-pointer select-text",
+                !msg.isRead ? "hover:bg-amber-100" : "hover:bg-gray-50"
+              )}
             >
-              <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${!msg.isRead ? "bg-primary-100 text-primary-600" : "bg-gray-100 text-gray-500"}`}>
+              <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${!msg.isRead ? "bg-amber-500 text-white" : "bg-gray-100 text-gray-500"}`}>
                 {msg.isRead ? <MailOpen size={18} /> : <Mail size={18} />}
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-start justify-between gap-4">
                   <div className="min-w-0">
-                    <p className="font-semibold text-gray-900 break-words">{msg.name}</p>
+                    <p className={cn("text-gray-900 break-words", !msg.isRead ? "font-extrabold" : "font-semibold")}>
+                      {!msg.isRead && (
+                        <span className="mr-2 inline-block align-middle px-2 py-0.5 rounded-full bg-amber-500 text-white text-[11px] font-bold uppercase tracking-wide">
+                          Unread
+                        </span>
+                      )}
+                      {msg.name}
+                    </p>
                     <p className="text-sm text-gray-500 break-all">{msg.email}</p>
                   </div>
                   <div className="flex items-center gap-2 flex-shrink-0">
@@ -541,7 +554,7 @@ export default function MessagesList({ initialMessages, customers }: { initialMe
                     </button>
                   </div>
                 </div>
-                <p className="text-sm font-medium text-gray-700 mt-1">{msg.subject}</p>
+                <p className={cn("text-sm mt-1", !msg.isRead ? "font-bold text-gray-900" : "font-medium text-gray-700")}>{msg.subject}</p>
                 <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
                   <span className={cn("px-2 py-0.5 rounded-full text-xs font-semibold", STATUS_META[msg.leadStatus].badge)}>
                     {STATUS_META[msg.leadStatus].label}
