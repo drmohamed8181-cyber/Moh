@@ -168,9 +168,13 @@ export default function HeroSlider({ slides = defaultSlides }: HeroSliderProps) 
                   {eyebrowFor(slide.title)}
                 </p>
 
-                <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-semibold text-white leading-[1.08] tracking-tight mb-6 text-balance transition-colors group-hover/copy:text-gold-300">
+                {/* h2, not h1: the slide title is one product and changes with
+                    every slide. The page's one h1 is the brand statement in
+                    HomeIntro, so search engines read the homepage as being
+                    about MP MedPharma, not about whichever device is showing. */}
+                <h2 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-semibold text-white leading-[1.08] tracking-tight mb-6 text-balance transition-colors group-hover/copy:text-gold-300">
                   {slide.title}
-                </h1>
+                </h2>
 
                 <p className={cn("text-white/55 text-base sm:text-lg leading-relaxed max-w-lg font-light", slide.features?.length ? "mb-6" : "mb-10")}>
                   {slide.description}

@@ -130,7 +130,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     name: "MP MedPharma",
     alternateName: "MPMedPharma",
     url: "https://www.mpmedpharma.com",
-    ...(s.logo ? { logo: s.logo } : {}),
+    // Google shows this logo beside the business in search results. The admin
+    // logo setting wins; until one is set, the site's own logo file is used.
+    logo: s.logo?.trim() || "https://www.mpmedpharma.com/brand/mp-logo-full.png",
     description: DEFAULT_DESCRIPTION,
     ...(s.phone ? { telephone: s.phone } : {}),
     ...(s.email ? { email: s.email } : {}),
