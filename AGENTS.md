@@ -25,6 +25,15 @@ Before building or shipping anything for MP MedPharma, check that it doesn't bre
 
 When unsure, say so and recommend checking with the relevant party (lawyer, partner, platform docs) rather than guessing.
 
+# Pricing rule for partner list updates (owner's rule, Dec 11, 2026)
+
+When syncing to a new Laser Locators list, `dealerPrice` is always set to their new reseller (cost) price, but the public listing price (`retailPrice`) follows these rules:
+
+- **Laser Locators lowers a price:** keep our listing price as it is. Never lower it, and don't show a price drop.
+- **Laser Locators raises a price:** raise our listing price by the same amount as the cost increase, so our margin stays the same as before (e.g. cost $15,000 → $16,000 with list $18,000 becomes list $19,000).
+- **New products:** list at Laser Locators' list price (MSRP).
+- A listing price the owner set by hand above Laser Locators' list price stays as it is.
+
 # The owner's Google account
 
 The business's Google accounts (Google Search Console, Google Business Profile,
