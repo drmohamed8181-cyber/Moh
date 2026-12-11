@@ -11,6 +11,7 @@ import { buildInquiryHref, formatPrice } from "@/lib/utils";
 import { useWishlistStore } from "@/store/wishlistStore";
 import { watermarkedSrc, watermarkLoader } from "@/lib/watermark";
 import NotifyMeButton from "@/components/product/NotifyMeButton";
+import { productBrand } from "@/lib/brands";
 
 interface Product {
   id: string;
@@ -40,6 +41,7 @@ interface Product {
 
 export default function ProductDetail({ product }: { product: Product }) {
   const [selectedImage, setSelectedImage] = useState(0);
+  const brand = productBrand(product);
   const [activeTab, setActiveTab] = useState<"desc" | "specs" | "features" | "accessories" | "indications" | "evidence">("desc");
   const { data: session } = useSession();
   const router = useRouter();
@@ -175,7 +177,18 @@ export default function ProductDetail({ product }: { product: Product }) {
             {/* SKU / Manufacturer */}
             <div className="text-xs text-gray-500 space-y-1 mb-6">
               <p>SKU: <span className="text-gray-700">{product.sku}</span></p>
-              {product.manufacturer && <p>Manufacturer: <span className="text-gray-700">{product.manufacturer}</span></p>}
+              {/* Links to the brand page (one page per company, see lib/brands.ts),
+                  so every unit passes visitors and link value to its brand. */}
+              {brand ? (
+                <p>
+                  Manufacturer:{" "}
+                  <Link href={`/brands/${brand.slug}`} className="text-primary-600 hover:underline">
+                    {product.manufacturer?.trim() || brand.name}
+                  </Link>
+                </p>
+              ) : (
+                product.manufacturer && <p>Manufacturer: <span className="text-gray-700">{product.manufacturer}</span></p>
+              )}
               {/* Warranty terms differ by product and country, so the page never states one fixed term. */}
               <p>Warranty: <span className="text-gray-700">terms vary by product and country, confirmed with your quote</span></p>
             </div>

@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HIDDEN_CATEGORY_SLUGS } from "@/lib/specialties";
 import { getProductBySlug, getRelatedProducts, getPublicProductSlugs } from "@/lib/publicData";
@@ -168,7 +169,14 @@ export default async function ProductPage({ params }: Props) {
       {relatedProducts.length > 0 && (
         <div className="bg-white border-t">
           <div className="container mx-auto px-4 py-12">
-            <h2 className="text-xl font-bold text-gray-900 mb-6">Related Equipment</h2>
+            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-6">
+              <h2 className="text-xl font-bold text-gray-900">Related Equipment</h2>
+              {brand && (
+                <Link href={`/brands/${brand.slug}`} className="text-sm font-medium text-primary-600 hover:underline">
+                  All {brand.name} equipment
+                </Link>
+              )}
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {relatedProducts.map((related) => (
                 <ProductCard key={related.id} product={related} />

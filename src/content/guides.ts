@@ -30,11 +30,18 @@ export type Guide = {
    * right where they land.
    */
   sellForm?: boolean;
+  /**
+   * Category slugs whose in-stock units are shown at the end of the guide,
+   * with links to those categories and to the brands of the units shown.
+   * Read live from the catalogue, so sold units drop out by themselves.
+   */
+  inStock?: string[];
 };
 
 export const GUIDES: Guide[] = [
   {
     slug: "refurbished-vs-new-ophthalmic-equipment",
+    inStock: ["phaco-vitrectomy", "yag-lasers", "diagnostic-equipment"],
     title: "Refurbished vs New Ophthalmic Equipment: What Actually Differs",
     description:
       "What certified refurbished really means for phaco systems, lasers and OCT, where the savings come from, and when buying new is still the right call.",
@@ -89,6 +96,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "buying-a-used-excimer-laser-checklist",
+    inStock: ["excimer-lasers"],
     title: "What to Check Before Buying a Used Excimer Laser",
     description:
       "A practical checklist for pre-owned excimer and femtosecond refractive lasers: shot counts, gas and optics, software licences, room requirements and service support.",
@@ -148,6 +156,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "alcon-centurion-vs-infiniti",
+    inStock: ["phaco-vitrectomy"],
     title: "Alcon Centurion vs Infiniti: What Changed and Which to Buy",
     description:
       "How the Alcon Centurion Vision System differs from the Infiniti it replaced, what the changes mean in surgery, and why the Infiniti still makes sense for some practices.",
@@ -190,6 +199,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "how-to-sell-used-ophthalmic-equipment",
+    inStock: ["phaco-vitrectomy", "diagnostic-equipment", "yag-lasers"],
     sellForm: true,
     // Kept distinct from the sell page's title (see sell-your-product/page.tsx):
     // this page answers the valuation question, the sell page takes the offer.
@@ -242,6 +252,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "how-to-choose-a-dental-chair-unit",
+    inStock: ["dental-chairs"],
     title: "How to Choose a Dental Chair Unit: A Practice Owner's Guide",
     description:
       "Delivery style, ergonomics, plumbing and electrical requirements, what is really included in a quoted price, and the questions to settle before a dental chair unit ships.",
@@ -311,6 +322,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "slt-vs-yag-laser-which-to-buy-first",
+    inStock: ["slt-lasers", "yag-lasers"],
     title: "SLT vs YAG Laser: Which Should Your Practice Buy First?",
     description:
       "How SLT and Nd:YAG lasers differ, which procedures each is used for, and when a combination SLT/YAG platform is the better buy for a growing ophthalmology practice.",
@@ -367,6 +379,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "buying-a-used-oct-zeiss-cirrus-guide",
+    inStock: ["diagnostic-equipment"],
     title: "Buying a Used OCT: Zeiss Cirrus 4000 vs 5000 vs AngioPlex",
     description:
       "What separates the Zeiss Cirrus OCT generations, what drives the price of a pre-owned OCT, and what to check on software, licences and the review station before you buy.",
@@ -425,6 +438,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "buying-a-used-ophthalmic-surgical-microscope",
+    inStock: ["surgical-microscopes"],
     title: "Buying a Used Ophthalmic Surgical Microscope: What to Check",
     description:
       "How to evaluate a pre-owned ophthalmic surgical microscope: optics, red reflex illumination, stand type, camera integration and what a proper refurbishment covers.",
@@ -509,6 +523,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "532nm-vs-577nm-photocoagulation-laser",
+    inStock: ["photocoagulation-lasers"],
     title: "532 nm vs 577 nm Photocoagulation Lasers: How to Choose",
     description:
       "How green 532 nm and yellow 577 nm retinal photocoagulation lasers differ, what delivery options and modes to compare, and what to check on a pre-owned unit.",
@@ -570,6 +585,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "phaco-service-contract-what-to-include",
+    inStock: ["phaco-vitrectomy"],
     title: "What a Phaco Service Contract Should Include",
     description:
       "What to look for in a phaco or vitrectomy service contract: preventive maintenance, parts, handpieces, response times, loaners and software updates.",
@@ -638,6 +654,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "buying-a-used-femtosecond-laser",
+    inStock: ["femtosecond-lasers"],
     title: "Buying a Used Femtosecond Laser for LASIK: What to Check",
     description:
       "What to verify on a pre-owned refractive femtosecond laser: licensed applications, patient-interface supply, per-procedure fees, mobility and service history.",
@@ -696,6 +713,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "preparing-a-room-for-an-excimer-laser",
+    inStock: ["excimer-lasers"],
     title: "How to Prepare a Room for an Excimer Laser",
     description:
       "Temperature, humidity, air quality, power, gas storage, floor, laser safety and delivery access: the site checklist to complete before an excimer laser arrives.",
@@ -759,6 +777,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "slit-lamp-buying-guide",
+    inStock: ["slit-lamps"],
     title: "Slit Lamp Buying Guide: What to Compare",
     description:
       "How to compare slit lamps: optics and magnification, illumination, filters, imaging, tonometer mounting and ergonomics, plus what to check on a pre-owned unit.",
@@ -817,6 +836,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "corneal-topographer-buying-guide",
+    inStock: ["topographers"],
     title: "Corneal Topographer Buying Guide: What to Compare",
     description:
       "How corneal topographers differ by measurement method, what refractive and contact lens practices need from one, and what to check on a pre-owned unit.",
@@ -867,6 +887,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "microkeratome-vs-femtosecond-laser-flaps",
+    inStock: ["microkeratomes", "femtosecond-lasers"],
     title: "Microkeratome vs Femtosecond Laser for LASIK Flaps",
     description:
       "Microkeratomes and femtosecond lasers compared for LASIK flaps: capital cost, consumables, workflow, space, and what to check when buying either one used.",
@@ -916,6 +937,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "fundus-camera-buying-guide",
+    inStock: ["diagnostic-equipment"],
     title: "How to Choose a Fundus Camera: What to Compare",
     description:
       "How to compare fundus cameras: field of view, mydriatic or non-mydriatic, imaging modes, software and records integration, and what to check on a used unit.",
@@ -974,6 +996,7 @@ export const GUIDES: Guide[] = [
     // with no page answering them directly. Keep it to verification steps and
     // the regulatory framework; no clinical or safety-outcome claims.
     slug: "is-refurbished-laser-equipment-safe",
+    inStock: ["yag-lasers", "slt-lasers", "photocoagulation-lasers"],
     title: "Is Refurbished Ophthalmic Laser Equipment Safe? How to Verify It",
     description:
       "How to tell whether a refurbished ophthalmic laser is reliable: the documents to ask for, the checks to see, the labeling and laser-safety rules, and red flags.",
@@ -1043,6 +1066,7 @@ export const GUIDES: Guide[] = [
     // Topic suggested by the owner from partner newsletters (Nov 2026). The
     // text is original; do not paste partner or manufacturer articles here.
     slug: "integrated-vs-slit-lamp-adapter-retina-lasers",
+    inStock: ["photocoagulation-lasers"],
     title: "Integrated vs Slit Lamp Adapter Retina Lasers: Which Setup to Buy",
     description:
       "How integrated slit-lamp photocoagulation lasers differ from adapters that mount on an existing slit lamp, plus LIO delivery, and what to check on a used unit.",
@@ -1110,6 +1134,7 @@ export const GUIDES: Guide[] = [
     // Topic suggested by the owner from partner newsletters (Nov 2026). Points
     // retiring equipment toward the sell form; original text only.
     slug: "what-to-do-with-old-ophthalmic-equipment",
+    inStock: ["phaco-vitrectomy", "diagnostic-equipment", "yag-lasers", "surgical-microscopes"],
     sellForm: true,
     title: "What to Do With Old Ophthalmic Equipment: Sell, Trade In or Recycle",
     description:
@@ -1166,6 +1191,8 @@ export const GUIDES: Guide[] = [
       { label: "Sell your equipment", href: "/sell-your-product" },
       { label: "What is used equipment worth?", href: "/guides/how-to-sell-used-ophthalmic-equipment" },
       { label: "Browse replacement equipment", href: "/products" },
+      { label: "Shop by brand", href: "/brands" },
+      { label: "Equipment categories", href: "/categories" },
     ],
   },
   {
@@ -1175,6 +1202,7 @@ export const GUIDES: Guide[] = [
     // wide and rounded, never a specific unit's price. Keep the ranges around
     // our own asking prices when the catalogue changes.
     slug: "femtosecond-laser-and-phaco-system-cost",
+    inStock: ["femtosecond-lasers", "phaco-vitrectomy"],
     title: "How Much Does a Used Femtosecond Laser or Phaco System Cost?",
     description:
       "Approximate 2026 price ranges for refurbished femtosecond lasers and phaco/vitrectomy systems such as the Alcon Constellation, and what moves the price.",
@@ -1226,6 +1254,7 @@ export const GUIDES: Guide[] = [
     // text is original; do not paste partner or manufacturer articles here.
     // No tax or financing advice beyond pointing buyers to their accountant.
     slug: "planning-ophthalmic-equipment-purchases-2027",
+    inStock: ["phaco-vitrectomy", "diagnostic-equipment", "yag-lasers"],
     title: "Planning Ophthalmic Equipment Purchases for 2027: A Practical Checklist",
     description:
       "How a practice or surgery center can plan 2027 ophthalmic equipment purchases: auditing what you own, budgeting total cost, timing, and new vs refurbished.",
@@ -1289,6 +1318,7 @@ export const GUIDES: Guide[] = [
     // text is original. Keep it general: never state that a specific model is
     // or is not supported by its manufacturer.
     slug: "ophthalmic-laser-after-manufacturer-end-of-support",
+    inStock: ["yag-lasers", "slt-lasers", "photocoagulation-lasers"],
     title: "When Your Ophthalmic Laser Reaches End of Manufacturer Support",
     description:
       "What end of manufacturer support means for an ophthalmic laser, how to keep it in service with independent service and parts, and when to replace it.",
@@ -1354,6 +1384,7 @@ export const GUIDES: Guide[] = [
     // Windows XP, 10 and 11. Original text. Keep it general: never state which
     // operating systems a specific manufacturer supports or validates.
     slug: "windows-version-used-diagnostic-equipment",
+    inStock: ["topographers", "diagnostic-equipment"],
     title: "Windows Versions on Used Diagnostic Equipment: What Buyers Should Check",
     description:
       "Why the Windows version matters when buying a used OCT, topographer or fundus camera, what to ask the seller, and how to run an older system safely.",

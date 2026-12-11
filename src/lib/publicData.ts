@@ -535,6 +535,46 @@ export const getProductsByBrand = unstable_cache(
   { tags: [PRODUCTS_TAG, CATEGORIES_TAG], revalidate: ONE_HOUR }
 );
 
+/**
+ * Up to `limit` in-stock products for a guide's "Equipment in stock" block,
+ * spread across the guide's categories in the order given (one from each
+ * category in turn), so a guide covering two device classes shows both.
+ *
+ * Guides used to link only to category and brand pages; Search Console shows
+ * guides are what Google ranks for the business name, so linking them straight
+ * to units passes that visit (and the link value) to product pages. Reading
+ * live stock rather than hard-coding product URLs means a sold unit drops out
+ * by itself instead of leaving a dead link in the article. Withheld brands
+ * (see isWithheldFromCatalog) never appear. withPublicPrice() is applied
+ * inside the cache boundary — see getProductBySlug.
+ */
+export const getGuideProducts = unstable_cache(
+  async (categorySlugs: string[], limit = 4) => {
+    if (!prisma) throw new DatabaseUnavailableError();
+    const slugs = categorySlugs.filter((slug) => !HIDDEN_CATEGORY_SLUGS.includes(slug));
+    if (slugs.length === 0) return [];
+    const watermarkIds = await readWatermarkIds();
+    const products = await prisma.product.findMany({
+      where: { isAvailable: true, category: { slug: { in: slugs } } },
+      orderBy: [{ isFeatured: "desc" }, { updatedAt: "desc" }],
+      select: { ...LISTING_PRODUCT_SELECT, category: { select: { name: true, slug: true } } },
+    });
+    const queues = slugs.map((slug) =>
+      products.filter((product) => product.category.slug === slug && !isSold(product) && !isWithheldFromCatalog(product))
+    );
+    const picked: typeof products = [];
+    while (picked.length < limit && queues.some((queue) => queue.length > 0)) {
+      for (const queue of queues) {
+        const next = queue.shift();
+        if (next && picked.length < limit) picked.push(next);
+      }
+    }
+    return picked.map((p) => withPublicPrice(p, watermarkIds));
+  },
+  ["public-guide-products"],
+  { tags: [PRODUCTS_TAG, CATEGORIES_TAG], revalidate: ONE_HOUR }
+);
+
 /** Slugs of every brand page, for generateStaticParams. Returns [] if the database is down (see getPublicProductSlugs). */
 export async function getPublicBrandSlugs(): Promise<string[]> {
   try {

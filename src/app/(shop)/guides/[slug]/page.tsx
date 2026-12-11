@@ -6,9 +6,15 @@ import { jsonLdScript } from "@/lib/jsonLd";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import SellProductForm from "@/components/product/SellProductForm";
+import ProductCard from "@/components/product/ProductCard";
+import { getGuideProducts, getPublicCategories } from "@/lib/publicData";
+import { productBrand } from "@/lib/brands";
 
 // Static article pages. Each guide is a search-intent landing page that links
 // into the catalogue; see src/content/guides.ts for the content itself.
+// The "Equipment in stock" block reads live stock, so pages refresh hourly
+// like the category and brand pages.
+export const revalidate = 3600;
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -57,6 +63,26 @@ export default async function GuidePage({ params }: Props) {
       { "@type": "ListItem", position: 3, name: guide.title, item: url },
     ],
   };
+
+  // The stock block is an extra on an article page: if the catalogue can't be
+  // read, the guide still renders without it rather than failing.
+  const [stockProducts, categories] = guide.inStock
+    ? await Promise.all([
+        getGuideProducts(guide.inStock).catch(() => []),
+        getPublicCategories().catch(() => []),
+      ])
+    : [[], []];
+  const stockCategories = (guide.inStock ?? [])
+    .map((categorySlug) => categories.find((category) => category.slug === categorySlug))
+    .filter((category): category is (typeof categories)[number] => Boolean(category));
+  const stockBrands = [
+    ...new Map(
+      stockProducts
+        .map((product) => productBrand(product))
+        .filter((brand): brand is NonNullable<typeof brand> => Boolean(brand))
+        .map((brand) => [brand.slug, brand])
+    ).values(),
+  ];
 
   const otherGuides = GUIDES.filter((other) => other.slug !== slug);
   const published = new Date(guide.publishedAt).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
@@ -111,6 +137,49 @@ export default async function GuidePage({ params }: Props) {
               or questions. There is no obligation to sell.
             </p>
             <SellProductForm location={`guide_${slug}`} />
+          </section>
+        )}
+
+        {stockProducts.length > 0 && (
+          <section className="mt-12 pt-10 border-t border-gray-200" aria-labelledby="in-stock-heading">
+            <h2 id="in-stock-heading" className="text-2xl font-bold text-gray-900 mb-6">
+              Equipment in stock
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              {stockProducts.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+            {(stockCategories.length > 0 || stockBrands.length > 0) && (
+              <div className="mt-6 space-y-2 text-sm text-gray-600">
+                {stockCategories.length > 0 && (
+                  <p>
+                    See all:{" "}
+                    {stockCategories.map((category, i) => (
+                      <span key={category.slug}>
+                        {i > 0 && " · "}
+                        <Link href={`/categories/${category.slug}`} className="text-primary-700 font-medium hover:underline">
+                          {category.name}
+                        </Link>
+                      </span>
+                    ))}
+                  </p>
+                )}
+                {stockBrands.length > 0 && (
+                  <p>
+                    Shop by brand:{" "}
+                    {stockBrands.map((brand, i) => (
+                      <span key={brand.slug}>
+                        {i > 0 && " · "}
+                        <Link href={`/brands/${brand.slug}`} className="text-primary-700 font-medium hover:underline">
+                          {brand.name} equipment
+                        </Link>
+                      </span>
+                    ))}
+                  </p>
+                )}
+              </div>
+            )}
           </section>
         )}
 
