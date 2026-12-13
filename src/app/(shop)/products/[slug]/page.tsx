@@ -5,6 +5,8 @@ import { HIDDEN_CATEGORY_SLUGS } from "@/lib/specialties";
 import { getProductBySlug, getRelatedProducts, getPublicProductSlugs } from "@/lib/publicData";
 import { productBrand } from "@/lib/brands";
 import RelatedGuides from "@/components/shop/RelatedGuides";
+import Testimonials from "@/components/shop/Testimonials";
+import { testimonialsForProduct } from "@/content/testimonials";
 import { jsonLdScript } from "@/lib/jsonLd";
 import { productDescription, productTitle } from "@/lib/seo";
 import ProductDetail from "@/components/product/ProductDetail";
@@ -157,6 +159,15 @@ export default async function ProductPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: jsonLdScript(breadcrumbJsonLd) }}
       />
       <ProductDetail product={product} />
+      {testimonialsForProduct(product.name).length > 0 && (
+        <div className="bg-slate-50 border-t">
+          <Testimonials
+            testimonials={testimonialsForProduct(product.name)}
+            heading="From a customer who bought this model"
+            className="container mx-auto px-4 py-12"
+          />
+        </div>
+      )}
       <div className="bg-white border-t">
         <RelatedGuides
           paths={[

@@ -16,6 +16,8 @@ import HomeIntro from "@/components/shop/HomeIntro";
 import AboutSection from "@/components/shop/AboutSection";
 import NewsletterBox from "@/components/ui/NewsletterBox";
 import CatalogPromo from "@/components/home/CatalogPromo";
+import Testimonials from "@/components/shop/Testimonials";
+import { TESTIMONIALS } from "@/content/testimonials";
 import { CATALOGS } from "@/lib/catalogs";
 import { Truck, Shield, Award, Headphones } from "lucide-react";
 
@@ -103,6 +105,9 @@ export default async function HomePage() {
       <SpecialtiesSection />
       <CategoryGrid categories={categories} />
       <FeaturedProducts products={products} />
+      <div className="bg-slate-50 border-t border-slate-100">
+        <Testimonials testimonials={TESTIMONIALS} className="max-w-7xl mx-auto px-4 sm:px-6 py-16" />
+      </div>
       <AboutSection
         title={settings.aboutTitle}
         description={settings.aboutDescription}
