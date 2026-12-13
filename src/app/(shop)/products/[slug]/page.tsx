@@ -5,6 +5,8 @@ import { HIDDEN_CATEGORY_SLUGS } from "@/lib/specialties";
 import { getProductBySlug, getRelatedProducts, getPublicProductSlugs } from "@/lib/publicData";
 import { productBrand } from "@/lib/brands";
 import RelatedGuides from "@/components/shop/RelatedGuides";
+import Testimonials from "@/components/shop/Testimonials";
+import { getApprovedTestimonials, matchesProduct } from "@/lib/testimonials";
 import { jsonLdScript } from "@/lib/jsonLd";
 import { productDescription, productTitle } from "@/lib/seo";
 import ProductDetail from "@/components/product/ProductDetail";
@@ -70,6 +72,7 @@ export default async function ProductPage({ params }: Props) {
   // the product itself rendering fine.
   const dbRelatedProducts = await getRelatedProducts(dbProduct.categoryId, dbProduct.id).catch(() => []);
   const relatedProducts = dbRelatedProducts ?? [];
+  const productTestimonials = (await getApprovedTestimonials()).filter((t) => matchesProduct(t.productMatch, dbProduct.name));
 
   // Already stripped of confidential pricing inside the cache boundary.
   const product = { ...dbProduct, specifications: dbProduct.specifications as Record<string, string> | null };
@@ -157,6 +160,15 @@ export default async function ProductPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: jsonLdScript(breadcrumbJsonLd) }}
       />
       <ProductDetail product={product} />
+      {productTestimonials.length > 0 && (
+        <div className="bg-slate-50 border-t">
+          <Testimonials
+            testimonials={productTestimonials}
+            heading={productTestimonials.length === 1 ? "From a customer who bought this model" : "From customers who bought this model"}
+            className="container mx-auto px-4 py-12"
+          />
+        </div>
+      )}
       <div className="bg-white border-t">
         <RelatedGuides
           paths={[
