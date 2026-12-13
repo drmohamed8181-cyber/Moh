@@ -17,7 +17,7 @@ import AboutSection from "@/components/shop/AboutSection";
 import NewsletterBox from "@/components/ui/NewsletterBox";
 import CatalogPromo from "@/components/home/CatalogPromo";
 import Testimonials from "@/components/shop/Testimonials";
-import { TESTIMONIALS } from "@/content/testimonials";
+import { getApprovedTestimonials } from "@/lib/testimonials";
 import { CATALOGS } from "@/lib/catalogs";
 import { Truck, Shield, Award, Headphones } from "lucide-react";
 
@@ -33,7 +33,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 async function getHomeData() {
-  const [heroProducts, slides, categories, products, settings, brands] = await Promise.all([
+  const [heroProducts, slides, categories, products, settings, brands, testimonials] = await Promise.all([
     getHeroProducts(),
     getHeroSlides(),
     getHomeCategories(),
@@ -43,13 +43,15 @@ async function getHomeData() {
     // The brand strip is decoration, so it stays optional even though a
     // failure here almost certainly means the reads above have thrown too.
     getPublicBrands().catch(() => []),
+    // Already degrades to [] on its own: the section is optional.
+    getApprovedTestimonials(),
   ]);
   // Item counts on the catalog banner are a nicety: without them it still works.
   const catalogCounts = await Promise.all(
     CATALOGS.map((catalog) => getCatalogProducts(catalog.specialty).then((items) => items.length, () => null))
   );
 
-  return { heroProducts, slides, categories, products, settings, brands, catalogCounts };
+  return { heroProducts, slides, categories, products, settings, brands, catalogCounts, testimonials };
 }
 
 // Only claims the business actually makes elsewhere on the site (see /about
@@ -63,7 +65,7 @@ const trustFeatures = [
 ];
 
 export default async function HomePage() {
-  const { heroProducts, slides, categories, products, settings, brands, catalogCounts } = await getHomeData();
+  const { heroProducts, slides, categories, products, settings, brands, catalogCounts, testimonials } = await getHomeData();
 
   // Products chosen in Admin → Products take over the hero; the hand-made
   // slides from Admin → Homepage are the fallback when none are chosen.
@@ -105,9 +107,11 @@ export default async function HomePage() {
       <SpecialtiesSection />
       <CategoryGrid categories={categories} />
       <FeaturedProducts products={products} />
-      <div className="bg-slate-50 border-t border-slate-100">
-        <Testimonials testimonials={TESTIMONIALS} className="max-w-7xl mx-auto px-4 sm:px-6 py-16" />
-      </div>
+      {testimonials.length > 0 && (
+        <div className="bg-slate-50 border-t border-slate-100">
+          <Testimonials testimonials={testimonials} className="max-w-7xl mx-auto px-4 sm:px-6 py-16" />
+        </div>
+      )}
       <AboutSection
         title={settings.aboutTitle}
         description={settings.aboutDescription}

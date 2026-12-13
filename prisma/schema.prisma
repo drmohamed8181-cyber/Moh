@@ -494,3 +494,28 @@ model CampaignSend {
 
   @@unique([campaign, email])
 }
+
+// Customer testimonials (Admin → Testimonials). Nothing is shown on the site
+// unless status is APPROVED: customer submissions arrive as PENDING and the
+// owner approves, hides or deletes them. `email` is the submitter's contact for
+// checking the testimonial is genuine and is never shown publicly.
+// `productMatch` is optional words (e.g. "R5 dental chair"): the testimonial
+// also appears on every product page whose name contains all of them.
+model Testimonial {
+  id           String   @id @default(dbgenerated("(gen_random_uuid())::text"))
+  quote        String
+  name         String
+  practice     String?
+  location     String?
+  purchase     String?
+  productMatch String?
+  email        String?
+  status       String   @default("PENDING")
+  source       String   @default("ADMIN")
+  consent      Boolean  @default(false)
+  order        Int      @default(0)
+  createdAt    DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt    DateTime @default(now()) @updatedAt @db.Timestamptz(6)
+
+  @@index([status])
+}

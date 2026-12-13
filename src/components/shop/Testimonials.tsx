@@ -1,15 +1,16 @@
+import Link from "next/link";
 import { Quote } from "lucide-react";
-import type { Testimonial } from "@/content/testimonials";
+import type { PublicTestimonial } from "@/lib/testimonials";
 
-// Customer quotes. Renders nothing when there are none, so it can be placed on
-// any page. Deliberately no Review/AggregateRating JSON-LD: see
-// src/content/testimonials.ts.
+// Approved customer quotes. Renders nothing when there are none, so it can be
+// placed on any page. Deliberately no Review/AggregateRating JSON-LD: see
+// src/lib/testimonials.ts.
 export default function Testimonials({
   testimonials,
   heading = "What our customers say",
   className,
 }: {
-  testimonials: Testimonial[];
+  testimonials: PublicTestimonial[];
   heading?: string;
   className?: string;
 }) {
@@ -31,7 +32,7 @@ export default function Testimonials({
       <div className={layout}>
         {testimonials.map((t) => (
           <figure
-            key={`${t.name}-${t.practice}`}
+            key={t.id}
             className="h-full rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm"
           >
             <Quote className="h-8 w-8 text-blue-600 mb-4" aria-hidden="true" />
@@ -41,13 +42,19 @@ export default function Testimonials({
             <figcaption className="mt-6 text-sm">
               <span className="block font-semibold text-slate-900">{t.name}</span>
               <span className="block text-slate-500">
-                {t.practice ? `${t.practice}, ${t.location}` : t.location}
+                {[t.practice, t.location].filter(Boolean).join(", ")}
               </span>
               {t.purchase && <span className="block text-slate-400 mt-1">Purchased: {t.purchase}</span>}
             </figcaption>
           </figure>
         ))}
       </div>
+      <p className="mt-8 text-center text-sm text-slate-500">
+        Bought equipment from us?{" "}
+        <Link href="/share-your-experience" className="font-medium text-blue-600 hover:underline">
+          Share your experience
+        </Link>
+      </p>
     </section>
   );
 }

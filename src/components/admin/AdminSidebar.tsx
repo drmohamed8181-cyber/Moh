@@ -8,7 +8,7 @@ import {
   LayoutDashboard, Package, Tags, ShoppingBag, Users,
   MessageSquare, Image, Home, Settings, Search,
   LogOut, ChevronRight, Globe, Calendar, PackageSearch, KeyRound,
-  Menu, X, Mail } from "lucide-react";
+  Menu, X, Mail, Quote } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { LogoMark } from "@/components/ui/Logo";
 
@@ -24,6 +24,7 @@ const navItems = [
   { label: "Product Submissions", href: "/admin/product-submissions", icon: PackageSearch },
   { label: "Media Library", href: "/admin/media", icon: Image },
   { label: "Homepage", href: "/admin/homepage", icon: Home },
+  { label: "Testimonials", href: "/admin/testimonials", icon: Quote },
   { label: "SEO", href: "/admin/seo", icon: Search },
   { label: "Settings", href: "/admin/settings", icon: Settings },
   { label: "Change Password", href: "/admin/password", icon: KeyRound },
