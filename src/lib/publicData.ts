@@ -79,6 +79,34 @@ export async function getSiteSettings(): Promise<Record<string, string>> {
   }
 }
 
+// The settings the header, footer and contact section display. Those are
+// client components, so whatever object they receive is serialized into every
+// page's HTML. The settings table also holds private values (partner price
+// lists with cost prices, the logo-stamp product list), and passing the whole
+// map exposed them in the page source of every shop page. Only these keys
+// may leave the server through the site chrome.
+const PUBLIC_CONTACT_SETTING_KEYS = [
+  "phone",
+  "email",
+  "address",
+  "facebook",
+  "twitter",
+  "instagram",
+  "linkedin",
+  "youtube",
+  "footerText",
+  "hoursWeekday",
+  "hoursSaturday",
+  "hoursSunday",
+] as const;
+
+/** Only the public contact and social settings, safe to pass to client components. */
+export function publicContactSettings(settings: Record<string, string>): Record<string, string> {
+  return Object.fromEntries(
+    PUBLIC_CONTACT_SETTING_KEYS.filter((key) => key in settings).map((key) => [key, settings[key]])
+  );
+}
+
 /**
  * Ids of products whose photos get the logo stamp. Read inside each product
  * reader's cache boundary; the toggle's write route expires PRODUCTS_TAG, so a
