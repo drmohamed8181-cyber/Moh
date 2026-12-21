@@ -1531,6 +1531,85 @@ export const GUIDES: Guide[] = [
       { label: "Diagnostic equipment", href: "/categories/diagnostic-equipment" },
     ],
   },
+  {
+    // Search Console (Sep–Dec 2026): "used alcon wavelight ex500" (118
+    // impressions), "used excimer laser" (113), "used lasik laser" (49), "ex500"
+    // – average position 25–53. Original text; platform facts from Alcon's
+    // EX500 page and the FDA PMA P020050 documents. No prices (owner's rule:
+    // ranges only for femtosecond and phaco) and no clinical-outcome claims.
+    slug: "buying-a-used-alcon-wavelight-ex500",
+    title: "Buying a Used Alcon WaveLight EX500 Excimer Laser: What to Check",
+    description:
+      "How the WaveLight EX500 relates to the 200 Hz and 400 Hz Allegretto lasers, and what to check on a used unit: software, treatment cards, optics, gas, room and installation.",
+    publishedAt: "2026-12-21",
+    intro:
+      "The WaveLight EX500 is one of the most widely used excimer lasers for LASIK and PRK, which is why so many practices look for a used one. Buying an excimer laser second-hand is very different from buying a slit lamp: the value depends on its software, its optics, its gas supply and on a proper reinstallation. This guide explains what the EX500 is and what to check before you buy.",
+    sections: [
+      {
+        heading: "The WaveLight family: 200 Hz, 400 Hz and 500 Hz",
+        paragraphs: [
+          "The EX500 is the latest member of a family that started with the WaveLight Allegretto Wave (200 Hz) and the Allegretto Wave Eye-Q (400 Hz). All three are 193 nm argon-fluoride excimer lasers covered by the same FDA premarket approval family, P020050, held by Alcon.",
+          "The EX500 fires at 500 Hz and uses a 1,050 Hz eye tracker. Alcon designed it to work within the WaveLight Refractive Suite alongside the WaveLight FS200 femtosecond laser, and it supports wavefront-optimized and topography-guided treatments. Topography-guided treatment also needs the Topolyzer diagnostic device, so check whether one is included or can be added.",
+          "The older 400 Hz Eye-Q remains in service in many practices and costs less. The main difference a surgeon notices is treatment speed; compare the software and treatment options each unit actually has installed.",
+        ],
+      },
+      {
+        heading: "USA model or international model",
+        paragraphs: [
+          "For use in the United States, buy a USA-configured unit. FDA approval covers specific software and indications, and international units can run different software or offer treatments that are not approved in the US. Ask the seller to confirm in writing which configuration and software version the unit has.",
+        ],
+      },
+      {
+        heading: "Software, licences and treatment cards",
+        paragraphs: [
+          "Excimer lasers are as much software as hardware. WaveLight systems use treatment cards and licensed software options, so ask before you buy:",
+        ],
+        bullets: [
+          "Which software version and treatment options are installed and active.",
+          "How treatment cards will be supplied after the sale, and at what cost.",
+          "Whether any software licence or service agreement has to be transferred to you, and whether that is possible.",
+        ],
+      },
+      {
+        heading: "What to check on the laser itself",
+        paragraphs: ["Ask for documents, not just photos:"],
+        bullets: [
+          "A recent service and calibration report from a qualified excimer engineer, including fluence and beam tests.",
+          "The condition of the laser cavity and optics, and which parts were replaced in refurbishment. The cavity and mirrors are the most expensive wear parts on an excimer.",
+          "The eye tracker and patient bed, and whether the bed is included.",
+          "The gas supply: the premix gas cylinder, the gas cabinet and halogen filter, and the safety equipment your building requires for them.",
+          "Error and shot logs, where the system records them.",
+        ],
+      },
+      {
+        heading: "The room and the installation",
+        paragraphs: [
+          "An excimer laser needs a stable room: controlled temperature and humidity, clean power and space for the gas cabinet. Plan the room before the laser ships.",
+          "Moving an excimer laser is a specialist job. It should be de-installed, crated, shipped and then reinstalled and calibrated by an engineer trained on WaveLight systems before the first patient. Confirm who does this and that it is included in your quote.",
+        ],
+      },
+      {
+        heading: "Other excimer platforms",
+        paragraphs: [
+          "If an EX500 is outside your budget or timing, the WaveLight 400 Hz and the J&J VISX STAR S4 IR are the other platforms most often found refurbished in the US. Staying with the platform your surgeons already know usually shortens training and keeps treatment planning familiar.",
+        ],
+      },
+      {
+        heading: "Excimer lasers at MP MedPharma",
+        paragraphs: [
+          "We currently list a fully refurbished USA-model WaveLight EX500 with the swivel patient bed, where a Topolyzer can be added, along with WaveLight 400 Hz and VISX S4 IR systems and refurbished 200 Hz and 400 Hz laser cavities. Ask us for the service report, software version and installation plan for any unit.",
+        ],
+      },
+    ],
+    related: [
+      { label: "WaveLight EX500 (USA)", href: "/products/alcon-wavelight-ex500-excimer-laser-usa" },
+      { label: "WaveLight 400 Hz excimer", href: "/products/alcon-wavelight-400hz-excimer" },
+      { label: "Used excimer laser checklist", href: "/guides/buying-a-used-excimer-laser-checklist" },
+      { label: "Preparing a room for an excimer laser", href: "/guides/preparing-a-room-for-an-excimer-laser" },
+      { label: "Microkeratome vs femtosecond flaps", href: "/guides/microkeratome-vs-femtosecond-laser-flaps" },
+      { label: "Excimer lasers", href: "/categories/excimer-lasers" },
+    ],
+  },
 ];
 
 /**
