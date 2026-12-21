@@ -131,13 +131,32 @@ async function sendOne(email: string) {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-/** Sends the campaign to up to `limit` people who haven't had it yet. */
+/**
+ * Most newsletter emails sent in any 24 hours. The email provider's free plan
+ * allows 100 emails a day in total, shared with contact-form and inquiry
+ * emails; on Nov 17, 2026 a 236-email campaign used it all up. Keeping
+ * campaigns to 60 a day leaves room for customer emails.
+ */
+export const DAILY_CAMPAIGN_CAP = 60;
+
+/** Campaign emails (any campaign) sent in the last 24 hours. */
+async function campaignSendsLast24h() {
+  const since = new Date(Date.now() - 24 * 60 * 60 * 1000);
+  return safeDb((db) => db.campaignSend.count({ where: { sentAt: { gte: since } } }));
+}
+
+/** Sends the campaign to up to `limit` people who haven't had it yet, never
+ * going over DAILY_CAMPAIGN_CAP in 24 hours. */
 export async function sendCampaignBatch(limit: number) {
-  const audience = await getCampaignAudience();
-  if (!audience) return null;
+  const [audience, sentToday] = await Promise.all([getCampaignAudience(), campaignSendsLast24h()]);
+  if (!audience || sentToday === null) return null;
+  const allowance = Math.max(DAILY_CAMPAIGN_CAP - sentToday, 0);
+  if (allowance === 0) {
+    return { sent: 0, failed: 0, remaining: audience.pending.length, capReached: true };
+  }
   let sent = 0;
   let failed = 0;
-  for (const email of audience.pending.slice(0, limit)) {
+  for (const email of audience.pending.slice(0, Math.min(limit, allowance))) {
     const ok = await sendOne(email);
     if (ok) {
       sent += 1;
@@ -147,7 +166,8 @@ export async function sendCampaignBatch(limit: number) {
     }
     await sleep(550); // stay under the email provider's rate limit
   }
-  return { sent, failed, remaining: Math.max(audience.pending.length - sent, 0) };
+  const remaining = Math.max(audience.pending.length - sent, 0);
+  return { sent, failed, remaining, capReached: remaining > 0 && sentToday + sent >= DAILY_CAMPAIGN_CAP };
 }
 
 /** A copy to the business inbox, so the owner sees exactly what customers will get. */

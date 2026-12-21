@@ -34,6 +34,7 @@ export default function AdminNewsletterPage() {
     if (!window.confirm(`Send "${info.subject}" to ${info.pending} customers now? This cannot be undone.`)) return;
     setBusy("send");
     let total = 0;
+    let capReached = false;
     for (;;) {
       const res = await fetch("/api/admin/newsletter", {
         method: "POST",
@@ -47,10 +48,18 @@ export default function AdminNewsletterPage() {
       }
       total += d.sent;
       setProgress(`Sent ${total}. ${d.remaining} remaining${d.failed ? `, ${d.failed} failed in the last batch` : ""}.`);
+      if (d.capReached) {
+        capReached = true;
+        setProgress(
+          `Sent ${total} today. Daily limit of 60 reached, so customer inquiry emails keep working. Come back tomorrow and press send again for the remaining ${d.remaining}.`,
+        );
+        break;
+      }
       if (d.remaining === 0 || d.sent === 0) break;
     }
     setBusy("");
-    toast.success(`Newsletter sent to ${total} customers`);
+    if (capReached) toast(`Sent ${total} today. Daily limit reached; continue tomorrow.`);
+    else toast.success(`Newsletter sent to ${total} customers`);
     load();
   };
 
