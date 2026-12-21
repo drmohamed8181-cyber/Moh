@@ -1453,6 +1453,84 @@ export const GUIDES: Guide[] = [
       { label: "Topographers", href: "/categories/topographers" },
     ],
   },
+  {
+    // Search Console (Sep–Dec 2026): "cellchek sl", "cellchek xl", "cellchek
+    // 20", "cell check d", "konan noncon cellchek xl nsp-9900" – about 180
+    // impressions with no page answering them. Original text; model facts from
+    // Konan's product pages and FDA 510(k) summaries. No claims about clinical
+    // outcomes beyond what the devices measure.
+    slug: "konan-cellchek-specular-microscope-guide",
+    title: "Konan CellChek Specular Microscopes: XL vs SL vs CellChek 20, and What to Check Used",
+    description:
+      "How the Konan CellChek XL, SL and CellChek 20 differ, why the CellChek D is not a clinic device, and what to check before buying a used specular microscope.",
+    publishedAt: "2026-12-21",
+    intro:
+      "A specular microscope photographs the corneal endothelium, the single layer of cells on the back of the cornea, and counts and measures those cells. Konan's CellChek family is the name most practices search for, but the models are easy to confuse. This guide explains what each one is, how they differ, and what to check before buying one used.",
+    sections: [
+      {
+        heading: "What a specular microscope measures",
+        paragraphs: [
+          "The instrument captures an image of the endothelium and its software analyzes the cells. The standard results are endothelial cell density, the variation in cell size (coefficient of variation), the share of six-sided cells (hexagonality) and, on most current models, corneal thickness measured optically at the same time.",
+          "Practices typically use it when assessing the cornea before cataract or refractive surgery, when following corneal transplant and other corneal patients over time, and in specialty contact lens fitting. Because the CellChek models are non-contact, the exam needs no drops and nothing touches the eye.",
+        ],
+      },
+      {
+        heading: "CellChek XL",
+        paragraphs: [
+          "The XL is the long-running clinic workhorse and the model most often found on the used market. It aligns, focuses and captures automatically, measures corneal thickness at each of its sample sites without contact, and records where on the cornea each image was taken, which makes comparing visits over time more reliable.",
+          "It runs on a separate Windows computer with Konan's database software. Konan describes the CellChek software as EMR-ready, with an optional DICOM interface for connecting to records or image-management systems.",
+        ],
+      },
+      {
+        heading: "CellChek SL",
+        paragraphs: [
+          "The SL belongs to the same family as the XL and does the same core job. Its main difference is the layout: the computer is a touch-screen panel mounted on the instrument that can rotate and tilt, so the technician can work from different sides and the unit can sit in a corner or against a wall. Choose between an XL and an SL mainly on room layout, condition and price.",
+        ],
+      },
+      {
+        heading: "CellChek 20",
+        paragraphs: [
+          "The CellChek 20 is Konan's newer generation, cleared by the FDA in 2020. It captures both eyes with a single button press and analyzes them automatically, images a larger area, and recognizes guttata so they are left out of the cell calculations. It is the model to look for if speed and technician time matter most, and it usually costs more than an XL or SL in similar condition.",
+        ],
+      },
+      {
+        heading: "CellChek D and D+: eye bank instruments",
+        paragraphs: [
+          "If you see a CellChek D or D+ listed, note that these are built for eye banks. They examine donor corneas stored in viewing chambers and vials, not patients. They are not an alternative to an XL, SL or CellChek 20 for a clinic.",
+        ],
+      },
+      {
+        heading: "What to check before buying a used CellChek",
+        paragraphs: ["Ask the seller for these before you agree a price:"],
+        bullets: [
+          "Sample images and a cell analysis taken on the unit recently, to confirm the optics, focus and software all work.",
+          "The Windows version and CellChek software version, and whether the computer is the original one supplied with the system.",
+          "The software licence or security key, installation media and the computer, since the analysis software needs them to run.",
+          "Whether the unit has been serviced, and what was replaced.",
+          "That the patient database has been removed before shipping.",
+          "Whether a table, printer or other accessories are included, and the power requirements for your country.",
+        ],
+      },
+      {
+        heading: "Other specular microscopes",
+        paragraphs: [
+          "Konan is not the only maker. Tomey, Nidek and Topcon also make non-contact specular microscopes. If you already use one manufacturer's software in your practice, staying with it makes comparing a patient's results over time easier.",
+        ],
+      },
+      {
+        heading: "CellChek units at MP MedPharma",
+        paragraphs: [
+          "We currently list a Konan CellChek XL running Windows 10, and a stand-alone CellChek unit that analyzes images without a separate computer and includes a photo printer. Ask us for recent sample images, the software version and what is included before you buy.",
+        ],
+      },
+    ],
+    related: [
+      { label: "Konan CellChek XL", href: "/products/konan-cellchek-xl-specular-microscope" },
+      { label: "Konan CellChek stand-alone", href: "/products/konan-cellchek-specular-microscope-stand-alone" },
+      { label: "Windows versions on used diagnostic equipment", href: "/guides/windows-version-used-diagnostic-equipment" },
+      { label: "Diagnostic equipment", href: "/categories/diagnostic-equipment" },
+    ],
+  },
 ];
 
 /**

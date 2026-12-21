@@ -111,7 +111,7 @@ just the homepage.
 
 ## 5. Content that earns visits over time (one piece per month)
 
-**Done for you:** the site now has a `/guides` section with twenty-three articles,
+**Done for you:** the site now has a `/guides` section with twenty-four articles,
 each targeting a real query and linking into the catalogue:
 - Refurbished vs new ophthalmic equipment: what actually differs
 - What to check before buying a used excimer laser
@@ -136,6 +136,7 @@ each targeting a real query and linking into the catalogue:
 - Planning ophthalmic equipment purchases for 2027
 - When your ophthalmic laser reaches end of manufacturer support
 - Windows versions on used diagnostic equipment: what buyers should check
+- Konan CellChek specular microscopes: XL vs SL vs CellChek 20
 
 To add one, append an entry to `src/content/guides.ts`; the index, sitemap and
 Article markup update automatically. Good next topics are the questions your
