@@ -31,6 +31,7 @@ import { unstable_cache } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { LISTING_PRODUCT_SELECT, withPublicPrice } from "@/lib/productSelect";
 import { HIDDEN_CATEGORY_SLUGS, NON_OPHTHALMOLOGY_CATEGORY_SLUGS, PUBLIC_DENTAL_CATEGORY_SLUGS } from "@/lib/specialties";
+import { catalogLasers } from "@/content/lasers";
 import { isSold } from "@/lib/partnerStock";
 import { isWithheldFromCatalog } from "@/lib/catalogs";
 import { productBrand } from "@/lib/brands";
@@ -618,6 +619,8 @@ export type CatalogSpecialty = "ophthalmology" | "dental";
 export type CatalogProduct = {
   name: string;
   slug: string;
+  /** Set when the item is described somewhere other than /products/<slug>. */
+  path?: string;
   brand: string | null;
   category: string;
   summary: string | null;
@@ -634,7 +637,7 @@ export type CatalogProduct = {
  * among them: a printed or forwarded PDF can't be taken back when a price
  * changes, so the catalog always says "pricing on request".
  */
-export const getCatalogProducts = unstable_cache(
+const getListedCatalogProducts = unstable_cache(
   async (specialty: CatalogSpecialty): Promise<CatalogProduct[]> => {
     if (!prisma) throw new DatabaseUnavailableError();
     const categorySlugs =
@@ -668,3 +671,8 @@ export const getCatalogProducts = unstable_cache(
   ["public-catalog-products"],
   { tags: [PRODUCTS_TAG, CATEGORIES_TAG], revalidate: ONE_HOUR }
 );
+
+/** The listings plus the laser line, which lives in src/content/lasers.ts and not in the database. */
+export async function getCatalogProducts(specialty: CatalogSpecialty): Promise<CatalogProduct[]> {
+  return [...(await getListedCatalogProducts(specialty)), ...catalogLasers(specialty)];
+}

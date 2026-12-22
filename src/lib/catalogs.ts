@@ -47,13 +47,17 @@ export const CATALOGS: Catalog[] = [
     title: "Dental Equipment Catalog",
     file: "dental.pdf",
     href: "/catalog/dental.pdf",
-    blurb: "Dental chairs and treatment units.",
+    blurb: "Dental chairs, treatment units and diode lasers.",
     intro: {
-      tagline: "Integrated dental chair units for general, paediatric and multi-chair practice.",
+      tagline: "Dental chair units and diode lasers for general, paediatric and multi-chair practice.",
       supply: [
         {
           heading: "Dental operatory",
           body: "Integrated dental chair units: patient chair, delivery system, operating light and assistant side, for general, paediatric and multi-chair practice.",
+        },
+        {
+          heading: "Dental lasers",
+          body: "Chairside diode lasers, each listed with its FDA 510(k) clearance number.",
         },
       ],
       // The About page's trade-in offer covers ophthalmic and surgical equipment only.

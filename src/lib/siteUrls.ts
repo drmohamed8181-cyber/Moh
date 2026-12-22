@@ -3,6 +3,7 @@
 
 import { getPublicBrands, getSitemapEntries } from "@/lib/publicData";
 import { GUIDES } from "@/content/guides";
+import { LIVE_LASER_PAGES } from "@/content/lasers";
 import { SITE_URL } from "@/lib/seo";
 
 /**
@@ -19,6 +20,7 @@ export const STATIC_PATHS: {
   { path: "/categories", changeFrequency: "weekly", priority: 0.8 },
   { path: "/catalogs", changeFrequency: "weekly", priority: 0.6 },
   { path: "/brands", changeFrequency: "weekly", priority: 0.8 },
+  ...LIVE_LASER_PAGES.map(({ slug }) => ({ path: `/lasers/${slug}`, changeFrequency: "monthly" as const, priority: 0.8 })),
   { path: "/guides", changeFrequency: "monthly", priority: 0.7 },
   { path: "/about", changeFrequency: "monthly", priority: 0.6 },
   { path: "/contact", changeFrequency: "monthly", priority: 0.6 },

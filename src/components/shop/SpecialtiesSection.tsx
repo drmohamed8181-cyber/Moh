@@ -15,7 +15,7 @@ const specialtyMeta: Record<
   },
   dental: {
     image: "/devices/Dental-Chair-Unit-R4.webp",
-    description: "Integrated dental chair units for general, paediatric and multi-chair clinic fit-outs",
+    description: "Dental chair units and diode lasers for general, paediatric and multi-chair practices",
     accent: "bg-teal-500",
     button: "bg-teal-600 hover:bg-teal-500",
   },

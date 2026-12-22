@@ -179,7 +179,7 @@ async function buildPdf(
       brand: product.brand,
       category: product.category,
       summary: product.summary,
-      url: `${SITE_URL}/products/${product.slug}?${utm}`,
+      url: `${SITE_URL}${product.path ?? `/products/${product.slug}`}?${utm}`,
       photo: photos[i],
     })),
     logo,

@@ -1,4 +1,6 @@
 import { Metadata } from "next";
+import LaserLineBanner from "@/components/shop/LaserLineBanner";
+import { LIVE_LASER_PAGES } from "@/content/lasers";
 import Link from "next/link";
 import type { Prisma } from "@prisma/client";
 import { safeDb } from "@/lib/prisma";
@@ -140,6 +142,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
 
   const { products, total } = listing;
   const catalog = catalogForSpecialty(activeSpecialty);
+  const laserPages = LIVE_LASER_PAGES.filter((laserPage) => laserPage.specialty === activeSpecialty);
   const totalPages = Math.ceil(total / ITEMS_PER_PAGE);
 
   const itemListJsonLd = {
@@ -235,6 +238,11 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
                 <ProductsSortSelect />
               </div>
             </div>
+
+            {/* The laser line has its own page instead of database listings. */}
+            {page === 1 && !sp.category && !sp.q && laserPages.map((laserPage) => (
+              <LaserLineBanner key={laserPage.slug} page={laserPage} />
+            ))}
 
             {products.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">

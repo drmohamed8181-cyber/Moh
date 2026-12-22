@@ -1,36 +1,51 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { getProductBySlug } from "@/lib/publicData";
 import { HIDDEN_CATEGORY_SLUGS } from "@/lib/specialties";
 import { jsonLdScript } from "@/lib/jsonLd";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
-import { COMING_SOON, LASERS, PENDING_NOTICE, RELATIONSHIP_NOTE, WHY_MP, type LaserProduct } from "@/content/lasers";
+import { LASER_PAGES, LIVE_LASER_PAGES, PENDING_NOTICE, RELATIONSHIP_NOTE, WHY_MP, type LaserProduct } from "@/content/lasers";
 
 export const revalidate = 3600;
 
-const PATH = "/lasers";
-const TITLE = "Dental, Hair Removal & Vein Lasers for Sale";
-const DESCRIPTION =
-  "FDA 510(k) cleared diode lasers from MP MedPharma, NJ: CHEESE II dental laser, THEIA808 hair removal and VELAS 1470 nm. U.S. sales support. Request a quote.";
-const SHARE_IMAGE = "/devices/VELAS-II-Laser-Official.webp";
-
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: PATH },
-  openGraph: { type: "website", title: TITLE, description: DESCRIPTION, images: [{ url: SHARE_IMAGE }] },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [SHARE_IMAGE] },
-};
+export const dynamicParams = false;
 
 // Unproven claims show, tagged, everywhere except the live site.
 const isProduction = process.env.VERCEL_ENV === "production";
+// Likewise a page whose section has not launched yet.
+const PAGES = isProduction ? LIVE_LASER_PAGES : LASER_PAGES;
+
+interface Props {
+  params: Promise<{ line: string }>;
+}
+
+export function generateStaticParams() {
+  return PAGES.map(({ slug }) => ({ line: slug }));
+}
+
+async function resolvePage(params: Props["params"]) {
+  const { line } = await params;
+  return PAGES.find(({ slug }) => slug === line) ?? notFound();
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug, seoTitle: title, seoDescription: description, hero } = await resolvePage(params);
+  return {
+    title,
+    description,
+    alternates: { canonical: `/lasers/${slug}` },
+    openGraph: { type: "website", title, description, images: [{ url: hero.src }] },
+    twitter: { card: "summary_large_image", title, description, images: [hero.src] },
+  };
+}
 
 const GOLD_BUTTON = "inline-block px-7 py-3.5 rounded-full bg-gold-400 text-primary-900 font-semibold hover:bg-gold-300 transition-colors";
 const SERIF = "font-display lining-nums font-semibold tracking-tight text-balance";
 
-function contactHref(kind: "quote" | "demo", product = "Laser systems") {
+function contactHref(kind: "quote" | "demo", product: string) {
   const subject = kind === "demo" ? `Demo request: ${product}` : `Quote request: ${product}`;
   const message =
     kind === "demo"
@@ -71,7 +86,7 @@ function LaserSection({ laser, index, live }: { laser: LaserProduct; index: numb
                 width={laser.image.width}
                 height={laser.image.height}
                 sizes="(min-width: 1024px) 45vw, 90vw"
-                className={`mx-auto h-auto ${laser.image.height > laser.image.width ? "w-3/4 max-w-md" : "w-full"}`}
+                className={`h-auto w-full ${laser.image.src.includes("-Studio-") ? "rounded-3xl" : ""}`}
               />
               {laser.image.note && <figcaption className="text-center text-sm text-gray-500 mt-4">{laser.image.note}</figcaption>}
             </figure>
@@ -131,8 +146,12 @@ function LaserSection({ laser, index, live }: { laser: LaserProduct; index: numb
   );
 }
 
-export default async function LasersPage() {
-  const live = await Promise.all(LASERS.map((laser) => hasLivePage(laser.slug)));
+export default async function LaserLinePage({ params }: Props) {
+  const page = await resolvePage(params);
+  const url = `${SITE_URL}/lasers/${page.slug}`;
+  const portraitHero = page.hero.height > page.hero.width;
+  const others = PAGES.filter(({ slug }) => slug !== page.slug);
+  const live = await Promise.all(page.products.map((laser) => hasLivePage(laser.slug)));
   const claims = WHY_MP.filter((claim) => claim.confirmed || !isProduction);
 
   // Lasers are listed by name and link, not as schema.org Product: Google
@@ -144,23 +163,23 @@ export default async function LasersPage() {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-        { "@type": "ListItem", position: 2, name: "Lasers", item: `${SITE_URL}${PATH}` },
+        { "@type": "ListItem", position: 2, name: page.name, item: url },
       ],
     },
     {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
-      name: TITLE,
-      description: DESCRIPTION,
-      url: `${SITE_URL}${PATH}`,
+      name: page.seoTitle,
+      description: page.seoDescription,
+      url,
       publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
       mainEntity: {
         "@type": "ItemList",
-        itemListElement: LASERS.map((laser, i) => ({
+        itemListElement: page.products.map((laser, i) => ({
           "@type": "ListItem",
           position: i + 1,
           name: `${laser.name} ${laser.kind}`,
-          url: live[i] ? `${SITE_URL}/products/${laser.slug}` : `${SITE_URL}${PATH}#${laser.id}`,
+          url: live[i] ? `${SITE_URL}/products/${laser.slug}` : `${url}#${laser.id}`,
         })),
       },
     },
@@ -176,42 +195,46 @@ export default async function LasersPage() {
         <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_72%_55%,#0b4a8f_0%,transparent_58%)]" />
         <div className="relative container mx-auto px-4 pt-14 lg:pt-20 grid lg:grid-cols-[5fr_7fr] gap-8 items-center">
           <div>
-            <h1 className={`${SERIF} text-5xl md:text-6xl xl:text-7xl leading-[1.02]`}>Dental, aesthetic and vein lasers</h1>
+            <h1 className={`${SERIF} text-5xl md:text-6xl xl:text-7xl leading-[1.02]`}>{page.heading}</h1>
             <p className="text-lg text-blue-100 leading-relaxed mt-6 max-w-lg">
-              FDA 510(k) cleared diode lasers, selected, quoted and supported by MP MedPharma in New Jersey.
+              {page.intro}
             </p>
             <div className="flex flex-wrap items-center gap-3 mt-9">
-              <Link href={contactHref("quote")} className={GOLD_BUTTON}>Request a Quote</Link>
-              <Link href={contactHref("demo")} className="inline-block px-7 py-3.5 rounded-full border border-white/40 font-semibold hover:bg-white/10 transition-colors">
+              <Link href={contactHref("quote", page.name)} className={GOLD_BUTTON}>Request a Quote</Link>
+              <Link href={contactHref("demo", page.name)} className="inline-block px-7 py-3.5 rounded-full border border-white/40 font-semibold hover:bg-white/10 transition-colors">
                 Book a Demo
               </Link>
             </div>
           </div>
           <Image
-            src="/devices/VELAS-II-Laser-Official.webp"
-            alt="VELAS II surgical diode laser"
-            width={1390}
-            height={857}
+            src={page.hero.src}
+            alt={page.hero.alt}
+            width={page.hero.width}
+            height={page.hero.height}
             priority
-            sizes="(min-width: 1024px) 58vw, 100vw"
-            className="w-full h-auto scale-110 lg:scale-[1.18] lg:translate-x-6"
+            sizes={portraitHero ? "(min-width: 1024px) 480px, 80vw" : "(min-width: 1024px) 58vw, 100vw"}
+            className={portraitHero ? "mx-auto h-auto w-4/5 max-w-[26rem]" : "w-full h-auto scale-110 lg:scale-[1.18] lg:translate-x-6"}
           />
         </div>
-        <nav aria-label="Lasers on this page" className="relative container mx-auto px-4 mt-6 lg:mt-10">
-          <ul className="grid sm:grid-cols-3 border-t border-white/15">
-            {LASERS.map((laser) => (
-              <li key={laser.id} className="border-b sm:border-b-0 border-white/15 last:border-b-0">
-                <a href={`#${laser.id}`} className="group block py-5 lg:py-7">
-                  <span className="font-display lining-nums font-semibold text-2xl group-hover:text-gold-300 transition-colors">{laser.name}</span>
-                  <span className="block text-sm text-blue-100/80 mt-0.5">{laser.kind}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        {page.products.length > 1 ? (
+          <nav aria-label="Lasers on this page" className="relative container mx-auto px-4 mt-6 lg:mt-10">
+            <ul className="grid sm:grid-cols-2 border-t border-white/15">
+              {page.products.map((laser) => (
+                <li key={laser.id} className="border-b sm:border-b-0 border-white/15 last:border-b-0">
+                  <a href={`#${laser.id}`} className="group block py-5 lg:py-7">
+                    <span className="font-display lining-nums font-semibold text-2xl group-hover:text-gold-300 transition-colors">{laser.name}</span>
+                    <span className="block text-sm text-blue-100/80 mt-0.5">{laser.kind}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ) : (
+          <div className="pb-14 lg:pb-20" />
+        )}
       </section>
 
-      {LASERS.map((laser, i) => <LaserSection key={laser.id} laser={laser} index={i} live={live[i]} />)}
+      {page.products.map((laser, i) => <LaserSection key={laser.id} laser={laser} index={i} live={live[i]} />)}
 
       <section className="bg-white" aria-labelledby="why-mp">
         <div className="container mx-auto px-4 py-20 lg:py-28 grid lg:grid-cols-[2fr_3fr] gap-10 lg:gap-20">
@@ -236,7 +259,7 @@ export default async function LasersPage() {
         <div className="container mx-auto px-4 py-16 grid lg:grid-cols-[2fr_3fr] gap-8 lg:gap-20">
           <h2 id="coming-soon" className={`${SERIF} text-3xl md:text-4xl text-gray-900`}>Coming soon</h2>
           <ul className="grid sm:grid-cols-2 gap-8">
-            {COMING_SOON.map((name) => (
+            {page.comingSoon.map((name) => (
               <li key={name}>
                 <h3 className="text-lg font-semibold text-gray-900">{name}</h3>
                 <p className="text-sm text-gray-600 leading-relaxed mt-1">{PENDING_NOTICE}</p>
@@ -249,18 +272,26 @@ export default async function LasersPage() {
       <section className="relative overflow-hidden bg-primary-900 text-white" aria-labelledby="laser-cta">
         <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_120%,#0b4a8f_0%,transparent_65%)]" />
         <div className="relative container mx-auto px-4 py-20 lg:py-24 text-center">
-          <h2 id="laser-cta" className={`${SERIF} text-4xl md:text-5xl`}>Find the right laser for your practice</h2>
+          <h2 id="laser-cta" className={`${SERIF} text-4xl md:text-5xl`}>{page.ctaHeading}</h2>
           <p className="text-blue-100 mt-4 max-w-xl mx-auto text-balance">Tell us what you treat and we will reply with the model, configuration and pricing.</p>
           <div className="flex flex-wrap justify-center gap-3 mt-8">
-            <Link href={contactHref("quote")} className={GOLD_BUTTON}>Request a Quote</Link>
-            <Link href={contactHref("demo")} className="inline-block px-7 py-3.5 rounded-full border border-white/40 font-semibold hover:bg-white/10 transition-colors">Book a Demo</Link>
+            <Link href={contactHref("quote", page.name)} className={GOLD_BUTTON}>Request a Quote</Link>
+            <Link href={contactHref("demo", page.name)} className="inline-block px-7 py-3.5 rounded-full border border-white/40 font-semibold hover:bg-white/10 transition-colors">Book a Demo</Link>
           </div>
+          {others.map((other) => (
+            <p key={other.slug} className="mt-8 text-blue-100">
+              Looking for something else?{" "}
+              <Link href={`/lasers/${other.slug}`} className="font-semibold text-white underline underline-offset-4">See our {other.name.toLowerCase()}</Link>
+            </p>
+          ))}
         </div>
       </section>
 
       <div className="bg-white">
         <div className="container mx-auto px-4 py-10 text-sm text-gray-500 leading-relaxed space-y-2">
-          <p>* Permanent hair reduction is the long-term, stable reduction in the number of hairs regrowing when measured at 6, 9 and 12 months after the completion of a treatment regime.</p>
+          {page.products.some(({ uses }) => uses.some((use) => use.includes("*"))) && (
+            <p>* Permanent hair reduction is the long-term, stable reduction in the number of hairs regrowing when measured at 6, 9 and 12 months after the completion of a treatment regime.</p>
+          )}
           <p>Caution: these are prescription devices. Federal law restricts them to sale by or on the order of a licensed practitioner. See the labeling for full indications, contraindications and warnings. FDA 510(k) clearance does not mean that FDA has approved or endorses a product or company.</p>
           <p>{RELATIONSHIP_NOTE} Product photos are representative; the configuration supplied may differ.</p>
         </div>
