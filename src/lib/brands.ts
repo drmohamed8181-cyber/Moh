@@ -56,6 +56,9 @@ const BRAND_RULES: BrandRule[] = [
   // Covers "Ellex (Lumibird)" and "Laserex (Ellex)": Laserex was Ellex's own
   // earlier name. Listed after Alcon so "Alcon / Laserex" stays with Alcon.
   { name: "Ellex", slug: "ellex", match: ["ellex"] },
+  // Covers "Gigaa", "Gigaa Laser" and "Gigaalaser Company Ltd.". The page itself
+  // is a hand-written profile at src/app/(shop)/brands/gigaa-laser.
+  { name: "Gigaa Laser", slug: "gigaa-laser", match: ["gigaa"] },
   // Covers "SciCan (Coltene)".
   { name: "SciCan", slug: "scican", match: ["scican"] },
 ];
