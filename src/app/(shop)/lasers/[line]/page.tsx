@@ -7,7 +7,7 @@ import { getProductBySlug } from "@/lib/publicData";
 import { HIDDEN_CATEGORY_SLUGS } from "@/lib/specialties";
 import { jsonLdScript } from "@/lib/jsonLd";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
-import { LASER_PAGES, LIVE_LASER_PAGES, PENDING_NOTICE, RELATIONSHIP_NOTE, WHY_MP, type LaserProduct } from "@/content/lasers";
+import { LASER_PAGES, LIVE_LASER_PAGES, PENDING_NOTICE, RELATIONSHIP_NOTE, WARRANTY, WHY_MP, type LaserProduct } from "@/content/lasers";
 
 export const revalidate = 3600;
 
@@ -64,6 +64,14 @@ async function hasLivePage(slug: string): Promise<boolean> {
   }
 }
 
+function PreviewTag() {
+  return (
+    <span className="block w-fit mt-2 px-2 py-1 rounded-md bg-amber-100 text-amber-900 text-xs font-semibold">
+      Preview only: confirm before publishing
+    </span>
+  );
+}
+
 function LaserSection({ laser, index, live }: { laser: LaserProduct; index: number; live: boolean }) {
   // A laser with no photo yet gets the dark, type-led treatment instead.
   const dark = !laser.image;
@@ -111,12 +119,22 @@ function LaserSection({ laser, index, live }: { laser: LaserProduct; index: numb
                 <dd className="font-display lining-nums font-semibold text-4xl">{value}</dd>
               </div>
             ))}
+            {(WARRANTY.confirmed || !isProduction) && (
+              <div className="flex flex-col-reverse">
+                <dt className={`text-sm ${muted}`}>warranty{!WARRANTY.confirmed && <PreviewTag />}</dt>
+                <dd className="font-display lining-nums font-semibold text-4xl">3 years</dd>
+              </div>
+            )}
           </dl>
 
-          <h3 className="font-semibold mt-10">Cleared uses include</h3>
-          <ul className={`mt-3 space-y-2 list-disc pl-5 leading-relaxed ${muted}`}>
-            {laser.uses.map((use) => <li key={use}>{use}</li>)}
-          </ul>
+          {!laser.procedures && (
+            <>
+              <h3 className="font-semibold mt-10">Cleared uses include</h3>
+              <ul className={`mt-3 space-y-2 list-disc pl-5 leading-relaxed ${muted}`}>
+                {laser.uses.map((use) => <li key={use}>{use}</li>)}
+              </ul>
+            </>
+          )}
 
           {laser.models.length > 1 && (
             <dl className={`mt-8 border-t ${line}`}>
@@ -143,6 +161,77 @@ function LaserSection({ laser, index, live }: { laser: LaserProduct; index: numb
         </div>
       </div>
     </section>
+  );
+}
+
+/** What the laser does well, and every procedure it is cleared for. */
+function LaserDetail({ laser }: { laser: LaserProduct }) {
+  return (
+    <>
+      {laser.highlights && (
+        <section className="bg-white" aria-labelledby={`${laser.id}-highlights`}>
+          <div className="container mx-auto px-4 py-20 lg:py-28">
+            <h2 id={`${laser.id}-highlights`} className={`${SERIF} text-4xl md:text-5xl text-gray-900 max-w-2xl`}>
+              Built for a busy practice
+            </h2>
+            <ul className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-10">
+              {laser.highlights.map(({ title, body }) => (
+                <li key={title} className="border-t border-gray-200 pt-5">
+                  <h3 className="text-lg font-semibold text-gray-900">{title}</h3>
+                  <p className="text-gray-600 leading-relaxed mt-2">{body}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+      {laser.comparison && (
+        <section className="bg-gradient-to-b from-white to-[#e6edf5]" aria-labelledby={`${laser.id}-comparison`}>
+          <div className="container mx-auto px-4 pb-20 lg:pb-28">
+            <h2 id={`${laser.id}-comparison`} className={`${SERIF} text-4xl md:text-5xl text-gray-900 max-w-2xl`}>How the {laser.name} compares</h2>
+            <div className="mt-10 overflow-hidden rounded-3xl border border-gray-200 bg-white">
+              <table className="w-full table-fixed text-left text-sm sm:text-base lg:text-lg">
+                <thead>
+                  <tr className="align-bottom">
+                    <th scope="col" className="w-[30%] p-3 sm:px-8 sm:py-6"><span className="sr-only">Feature</span></th>
+                    <th scope="col" className="bg-primary-900 p-3 sm:px-8 sm:py-6 font-display font-semibold text-xl sm:text-3xl text-gold-300">{laser.name}</th>
+                    <th scope="col" className="p-3 sm:px-8 sm:py-6 font-semibold text-gray-600">{laser.comparison.others}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {laser.comparison.rows.map((row) => (
+                    <tr key={row.feature} className="align-top">
+                      <th scope="row" className="border-t border-gray-200 p-3 sm:px-8 sm:py-5 font-medium text-gray-900">{row.feature}</th>
+                      <td className="border-t border-white/15 bg-primary-900 p-3 sm:px-8 sm:py-5 font-semibold text-white">{row.ours}</td>
+                      <td className="border-t border-gray-200 p-3 sm:px-8 sm:py-5 text-gray-600">{row.others}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-5 max-w-4xl text-sm leading-relaxed text-gray-600">{laser.comparison.note}</p>
+          </div>
+        </section>
+      )}
+      {laser.procedures && (
+        <section className="bg-primary-900 text-white" aria-labelledby={`${laser.id}-procedures`}>
+          <div className="container mx-auto px-4 py-20 lg:py-28">
+            <h2 id={`${laser.id}-procedures`} className={`${SERIF} text-4xl md:text-5xl max-w-2xl`}>What it is cleared to treat</h2>
+            <p className="text-blue-100 mt-4">Indications under FDA 510(k) {laser.k510}.</p>
+            <div className="mt-12 sm:columns-2 lg:columns-3 gap-12">
+              {laser.procedures.map(({ group, items }) => (
+                <div key={group} className="break-inside-avoid mb-10">
+                  <h3 className="font-display lining-nums font-semibold text-2xl text-gold-300">{group}</h3>
+                  <ul className="mt-3 space-y-2 text-blue-100 leading-relaxed">
+                    {items.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+    </>
   );
 }
 
@@ -234,7 +323,12 @@ export default async function LaserLinePage({ params }: Props) {
         )}
       </section>
 
-      {page.products.map((laser, i) => <LaserSection key={laser.id} laser={laser} index={i} live={live[i]} />)}
+      {page.products.map((laser, i) => (
+        <div key={laser.id}>
+          <LaserSection laser={laser} index={i} live={live[i]} />
+          <LaserDetail laser={laser} />
+        </div>
+      ))}
 
       <section className="bg-white" aria-labelledby="why-mp">
         <div className="container mx-auto px-4 py-20 lg:py-28 grid lg:grid-cols-[2fr_3fr] gap-10 lg:gap-20">
@@ -244,11 +338,7 @@ export default async function LaserLinePage({ params }: Props) {
               <li key={claim.title} className="py-6 border-b border-gray-200">
                 <h3 className="text-lg font-semibold text-gray-900">{claim.title}</h3>
                 <p className="text-gray-600 leading-relaxed mt-1">{claim.body}</p>
-                {!claim.confirmed && (
-                  <p className="inline-block mt-2 px-2 py-1 rounded-md bg-amber-100 text-amber-900 text-xs font-semibold">
-                    Preview only: confirm before publishing
-                  </p>
-                )}
+                {!claim.confirmed && <PreviewTag />}
               </li>
             ))}
           </ul>
@@ -291,6 +381,9 @@ export default async function LaserLinePage({ params }: Props) {
         <div className="container mx-auto px-4 py-10 text-sm text-gray-500 leading-relaxed space-y-2">
           {page.products.some(({ uses }) => uses.some((use) => use.includes("*"))) && (
             <p>* Permanent hair reduction is the long-term, stable reduction in the number of hairs regrowing when measured at 6, 9 and 12 months after the completion of a treatment regime.</p>
+          )}
+          {page.products.some(({ highlights }) => highlights) && (
+            <p>* Battery time at maximum output, in pulsed mode or continuous mode with intermittent use, as stated in the 510(k) summary.</p>
           )}
           <p>Caution: these are prescription devices. Federal law restricts them to sale by or on the order of a licensed practitioner. See the labeling for full indications, contraindications and warnings. FDA 510(k) clearance does not mean that FDA has approved or endorses a product or company.</p>
           <p>{RELATIONSHIP_NOTE} Product photos are representative; the configuration supplied may differ.</p>

@@ -39,6 +39,12 @@ export type LaserProduct = {
   figures: { value: string; label: string }[];
   /** Cleared indications, shortened but never widened. */
   uses: string[];
+  /** Selling points, each taken from the 510(k) summary. No comparisons or superlatives. */
+  highlights?: { title: string; body: string }[];
+  /** Side-by-side table against unnamed lasers. Every cell needs a published source. */
+  comparison?: { others: string; rows: { feature: string; ours: string; others: string }[]; note: string };
+  /** The cleared indications in full, grouped. Replaces the short `uses` list on the page. */
+  procedures?: { group: string; items: string[] }[];
   models: { model: string; detail: string }[];
 };
 
@@ -49,8 +55,8 @@ const PRODUCTS = {
     kind: "Dental diode laser",
     slug: "cheese-ii-dental-diode-laser",
     k510: "K230047",
-    summary: "A compact chairside laser for soft-tissue dentistry, with a large touch screen.",
-    catalogSpecs: "810 nm (up to 7 W) or 980 nm (up to 7 or 10 W), touch screen.",
+    summary: "Soft-tissue surgery, periodontal treatment and whitening from one compact, battery-equipped unit with a color touch screen.",
+    catalogSpecs: "810 or 980 nm, up to 10 W, continuous or pulsed. Built-in battery, color touch screen.",
     image: {
       src: "/devices/CHEESE-II-Dental-Laser-Official.webp",
       alt: "CHEESE II dental diode laser with touch screen and fiber holder",
@@ -60,6 +66,102 @@ const PRODUCTS = {
     figures: [
       { value: "810 or 980", label: "nm wavelength" },
       { value: "Up to 10", label: "watts" },
+      { value: "1 hour", label: "on battery*" },
+    ],
+    // From the K230047 summary, sections IV and VI. The battery and fiber lines
+    // there describe the whole model family: get the maker to confirm both for
+    // the CHEESE II, and what ships in the box, before publishing.
+    highlights: [
+      {
+        title: "Move it between operatories",
+        body: "The built-in lithium battery runs for up to an hour of intermittent use* without external power, so one laser can serve more than one room.",
+      },
+      {
+        title: "Fine control over every pulse",
+        body: "Work in continuous or pulsed mode, with pulse widths from 25 microseconds to 10 seconds and repetition rates up to 20 kHz.",
+      },
+      {
+        title: "Four fiber sizes",
+        body: "The system is cleared with 200, 400, 600 and 800 micron fibers and uses an SMA fiber connector.",
+      },
+      {
+        title: "Choose the wavelength you prefer",
+        body: "Order it as 810 nm or 980 nm. The 980 nm version comes with up to 7 or up to 10 watts of output.",
+      },
+      {
+        title: "Simple to run",
+        body: "A color touch screen sets the treatment and a foot switch fires it. Fan cooling means there is no water system to maintain.",
+      },
+      {
+        title: "One unit, several services",
+        body: "The same clearance covers soft-tissue surgery, periodontal procedures, laser-assisted whitening and temporary relief of minor muscle and joint pain.",
+      },
+    ],
+    // Source: the side-by-side table in the K230047 summary (section VI), which
+    // sets the CHEESE II against three cleared dental lasers from two makers;
+    // cross-checked with their own summaries, K210367 and K192617. They are not
+    // named here at the owner's request. Keep the note: they beat this laser on
+    // peak pulse power, and leaving that out would make the table misleading.
+    // All of them have batteries, so the battery is shown as equal.
+    comparison: {
+      others: "Three comparable dental lasers",
+      rows: [
+        { feature: "Average power", ours: "Up to 10 W", others: "Up to 2, 4 or 7 W" },
+        { feature: "Working modes", ours: "Continuous and pulsed", others: "One is pulsed only" },
+        { feature: "Fiber sizes", ours: "Four, 200 to 800 micron", others: "One to three, up to 400 micron" },
+        { feature: "Cleared for whitening", ours: "Yes", others: "Two of the three" },
+        { feature: "Built-in battery", ours: "Yes", others: "Yes" },
+      ],
+      note: "Source: the comparison of cleared dental diode lasers in FDA 510(k) summary K230047 (2024) and those lasers' own 510(k) summaries. Average power is for the CHEESEII-10B; the 7A and 7B deliver up to 7 W. Two of the other lasers list higher peak power in short pulses (16 W and 20 W). Newer versions may differ.",
+    },
+    procedures: [
+      {
+        group: "Soft-tissue surgery",
+        items: [
+          "Frenectomy and frenotomy",
+          "Gingivectomy and gingivoplasty",
+          "Operculectomy",
+          "Biopsy and excision of lesions",
+          "Fibroma removal",
+          "Implant recovery",
+          "Exposure of unerupted or partially erupted teeth",
+          "Vestibuloplasty and papillectomy",
+          "Incision and drainage of abscesses",
+          "Hemostasis of donor site",
+        ],
+      },
+      {
+        group: "Periodontal",
+        items: [
+          "Sulcular debridement",
+          "Laser soft-tissue curettage",
+          "Laser-assisted flap surgery",
+          "Removal of diseased, infected, inflamed and necrosed soft tissue within the periodontal pocket",
+          "Removal of granulation and hyperplastic tissue",
+          "Reduction of gingival hypertrophy",
+        ],
+      },
+      {
+        group: "Restorative and endodontic",
+        items: [
+          "Gingival troughing",
+          "Crown lengthening",
+          "Tissue retraction for impressions",
+          "Pulpotomy, and pulpotomy as an adjunct to root canal therapy",
+        ],
+      },
+      {
+        group: "Oral lesions",
+        items: ["Aphthous ulcers and canker sores", "Herpetic ulcers of the oral mucosa", "Leukoplakia"],
+      },
+      {
+        group: "Whitening",
+        items: ["Light activation of bleaching materials", "Laser-assisted whitening of teeth"],
+      },
+      {
+        group: "Pain relief",
+        items: ["Topical heating for temporary relief of minor muscle and joint pain and stiffness, minor arthritis pain or muscle spasm"],
+      },
     ],
     uses: [
       "Intra- and extra-oral soft-tissue surgery, including frenectomy, gingivectomy, gingival troughing and crown lengthening",
@@ -146,11 +248,11 @@ export const LASER_PAGES: LaserPage[] = [
     specialty: "dental",
     slug: "dental",
     name: "Dental lasers",
-    heading: "Soft-tissue lasers for dental practices",
-    intro: "The CHEESE II diode laser: FDA 510(k) cleared, quoted and supported by MP MedPharma in New Jersey.",
+    heading: "Surgery, perio and whitening in one compact laser",
+    intro: "The CHEESE II is FDA 510(k) cleared for more than 25 soft-tissue procedures and runs on wall power or its own battery. Quoted and supported by MP MedPharma in New Jersey.",
     seoTitle: "CHEESE II Dental Diode Laser for Sale",
     seoDescription:
-      "CHEESE II dental diode lasers for soft-tissue procedures, 810 or 980 nm, up to 10 W. FDA 510(k) K230047. U.S. sales support from MP MedPharma. Request a quote.",
+      "CHEESE II dental diode laser: soft-tissue surgery, perio and whitening, 810 or 980 nm, up to 10 W, with battery. FDA 510(k) K230047. Request a quote.",
     hero: PRODUCTS.cheese.image,
     // The hero already shows the cut-out, so the section uses the studio photo.
     products: [
@@ -224,9 +326,21 @@ export function catalogLasers(specialty: string): CatalogProduct[] {
  */
 export type Claim = { title: string; body: string; confirmed: boolean };
 
+/**
+ * Shown beside every laser's key figures and first under "Why buy from us".
+ * Set `confirmed` once the maker's terms are in writing, or the owner decides
+ * MP MedPharma will honor the three years itself.
+ */
+export const WARRANTY: Claim = {
+  title: "3-year warranty",
+  body: "Your laser is covered for three years, and you deal with us, not an overseas factory, if it needs attention.",
+  confirmed: false,
+};
+
 // The 2009 date belongs to the eye care line: the dental range is new, so this
 // must not read as fifteen years of dental supply (same rule as AboutSection).
 export const WHY_MP: Claim[] = [
+  WARRANTY,
   {
     title: "A U.S. team you can call",
     body: "Our New Jersey team helps you choose, quotes you directly and stays your contact after the sale.",
@@ -242,7 +356,6 @@ export const WHY_MP: Claim[] = [
     body: "Every laser we offer here carries its clearance number, so you can check it before you buy.",
     confirmed: true,
   },
-  { title: "3-year warranty", body: "Covered for three years, with requests handled through us.", confirmed: false },
   { title: "Service in the United States", body: "Service and repair through a center in Florida.", confirmed: false },
   { title: "Training and demos", body: "See the laser working before you decide, then train your team on it.", confirmed: false },
 ];
