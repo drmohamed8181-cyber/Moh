@@ -112,7 +112,7 @@ function LaserSection({ laser, index, live }: { laser: LaserProduct; index: numb
           <h2 id={`${laser.id}-name`} className={`${SERIF} text-5xl md:text-6xl mt-1`}>{laser.name}</h2>
           <p className={`text-lg leading-relaxed mt-4 max-w-xl ${muted}`}>{laser.summary}</p>
 
-          <dl className="flex flex-wrap gap-x-12 gap-y-4 mt-8">
+          <dl className="flex flex-wrap items-start gap-x-12 gap-y-4 mt-8">
             {laser.figures.map(({ value, label }) => (
               <div key={label} className="flex flex-col-reverse">
                 <dt className={`text-sm ${muted}`}>{label}</dt>
@@ -172,7 +172,7 @@ function LaserDetail({ laser }: { laser: LaserProduct }) {
         <section className="bg-white" aria-labelledby={`${laser.id}-highlights`}>
           <div className="container mx-auto px-4 py-20 lg:py-28">
             <h2 id={`${laser.id}-highlights`} className={`${SERIF} text-4xl md:text-5xl text-gray-900 max-w-2xl`}>
-              Built for a busy practice
+              Why choose the {laser.name}
             </h2>
             <ul className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-10">
               {laser.highlights.map(({ title, body }) => (
@@ -194,7 +194,7 @@ function LaserDetail({ laser }: { laser: LaserProduct }) {
                 <thead>
                   <tr className="align-bottom">
                     <th scope="col" className="w-[30%] p-3 sm:px-8 sm:py-6"><span className="sr-only">Feature</span></th>
-                    <th scope="col" className="bg-primary-900 p-3 sm:px-8 sm:py-6 font-display font-semibold text-xl sm:text-3xl text-gold-300">{laser.name}</th>
+                    <th scope="col" className="bg-primary-900 p-3 sm:px-8 sm:py-6 font-display lining-nums font-semibold text-xl sm:text-3xl text-gold-300">{laser.name}</th>
                     <th scope="col" className="p-3 sm:px-8 sm:py-6 font-semibold text-gray-600">{laser.comparison.others}</th>
                   </tr>
                 </thead>
@@ -382,7 +382,7 @@ export default async function LaserLinePage({ params }: Props) {
           {page.products.some(({ uses }) => uses.some((use) => use.includes("*"))) && (
             <p>* Permanent hair reduction is the long-term, stable reduction in the number of hairs regrowing when measured at 6, 9 and 12 months after the completion of a treatment regime.</p>
           )}
-          {page.products.some(({ highlights }) => highlights) && (
+          {page.products.some(({ figures }) => figures.some(({ label }) => label.includes("*"))) && (
             <p>* Battery time at maximum output, in pulsed mode or continuous mode with intermittent use, as stated in the 510(k) summary.</p>
           )}
           <p>Caution: these are prescription devices. Federal law restricts them to sale by or on the order of a licensed practitioner. See the labeling for full indications, contraindications and warnings. FDA 510(k) clearance does not mean that FDA has approved or endorses a product or company.</p>

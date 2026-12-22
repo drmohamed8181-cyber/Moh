@@ -1,6 +1,6 @@
 import type { CatalogPdfIntro } from "@/lib/catalogPdf";
 import type { CatalogSpecialty } from "@/lib/publicData";
-import { DENTAL_CATEGORY_SLUGS } from "@/lib/specialties";
+import { DENTAL_CATEGORY_SLUGS, SPECIALTIES } from "@/lib/specialties";
 
 // The downloadable PDF catalogs, one per live specialty. The file name is the
 // last path segment served by src/app/catalog/[file]/route.ts; printed QR
@@ -16,7 +16,8 @@ export type Catalog = {
   intro: CatalogPdfIntro;
 };
 
-export const CATALOGS: Catalog[] = [
+/** Every catalog, launched or not. */
+export const ALL_CATALOGS: Catalog[] = [
   {
     specialty: "ophthalmology",
     name: "Ophthalmology",
@@ -68,7 +69,37 @@ export const CATALOGS: Catalog[] = [
       installation: false,
     },
   },
+  {
+    specialty: "dermatology",
+    name: "Dermatology",
+    title: "Aesthetic & Vein Laser Catalog",
+    file: "dermatology.pdf",
+    href: "/catalog/dermatology.pdf",
+    blurb: "Diode lasers for hair removal, lipolysis and vein treatment.",
+    intro: {
+      tagline: "Diode lasers for dermatology, aesthetic and vein practices.",
+      supply: [
+        {
+          heading: "Aesthetic lasers",
+          body: "Tabletop 808 nm diode lasers, listed with their FDA 510(k) clearance number.",
+        },
+        {
+          heading: "Surgical diode lasers",
+          body: "1470 nm systems, with a dual-wavelength 980 and 1470 nm model, listed with their FDA 510(k) clearance number.",
+        },
+      ],
+      // New units only, and none of these services are offered for lasers yet.
+      tradeIn: false,
+      serviceHistory: false,
+      installation: false,
+    },
+  },
 ];
+
+/** Catalogs of launched specialties. A `comingSoon` specialty's catalog is not served or linked. */
+export const CATALOGS = ALL_CATALOGS.filter(
+  (catalog) => !SPECIALTIES.some((specialty) => specialty.slug === catalog.specialty && specialty.comingSoon)
+);
 
 export function catalogForSpecialty(specialty: string | undefined): Catalog | undefined {
   return CATALOGS.find((catalog) => catalog.specialty === specialty);

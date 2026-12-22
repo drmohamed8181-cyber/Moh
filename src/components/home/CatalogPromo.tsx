@@ -14,6 +14,7 @@ import CatalogRequestLink from "@/components/shop/CatalogRequestLink";
 const COVER_PHOTOS: Record<string, string> = {
   ophthalmology: "/devices/CSO-900-Slit-Lamp-Real.jpg",
   dental: "/devices/Dental-Chair-Unit-R4.webp",
+  dermatology: "/devices/VELAS-II-Laser-Official.webp",
 };
 
 export default function CatalogPromo({ counts }: { counts: (number | null)[] }) {

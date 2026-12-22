@@ -180,15 +180,57 @@ const PRODUCTS = {
     kind: "Diode hair removal laser",
     slug: "theia808-diode-hair-removal-laser",
     k510: "K250018",
-    summary: "A tabletop 808 nm laser for hair removal on every skin type.",
-    catalogSpecs: "808 nm, 1.44 cm² spot, 1-10 Hz, tabletop.",
+    summary: "Hair removal for every skin type, tanned skin included, from a tabletop 808 nm laser with a cooled treatment head.",
+    catalogSpecs: "808 nm, 1.44 cm² spot, 5-120 J/cm², 1-10 Hz. Tabletop, cooled treatment head.",
     // The maker's website photo is a floor-standing three-wavelength tower; the
     // cleared THEIA808 is a 30 kg tabletop unit. Wait for the right photo.
     image: null,
     figures: [
+      { value: "808", label: "nm wavelength" },
+      { value: "Up to 120", label: "J/cm² fluence" },
       { value: "1.44", label: "cm² spot size" },
-      { value: "1–10", label: "Hz" },
     ],
+    // From the K250018 summary, sections 5 to 7. It also says "painless" and
+    // "permanent hair removal"; neither is a cleared claim, so neither is used.
+    highlights: [
+      {
+        title: "Treat every skin type",
+        body: "Cleared for Fitzpatrick skin types I to VI, including tanned skin, so you can offer hair removal to a wider range of patients.",
+      },
+      {
+        title: "Fits on a counter",
+        body: "The unit measures 51 x 45 x 27 cm and weighs 30 kg before filling, so it needs no floor space of its own.",
+      },
+      {
+        title: "Cooled treatment head",
+        body: "Thermoelectric cooling chills the head where the light leaves it, backed by a water-cooled system.",
+      },
+      {
+        title: "Room to adjust",
+        body: "Set fluence from 5 to 120 J/cm² and pulse duration from 22 to 570 milliseconds.",
+      },
+      {
+        title: "Up to 10 pulses a second",
+        body: "Repetition rates run from 1 to 10 Hz, with a 1.44 cm² spot on every pulse.",
+      },
+      {
+        title: "Standard power",
+        body: "It runs on 110 to 240 V, with a handpiece and foot control as part of the system.",
+      },
+    ],
+    // Source: the side-by-side tables in the K250018 and K162659 summaries. The
+    // three lasers are the K250018 comparison device and that device's own two.
+    comparison: {
+      others: "Three comparable hair removal lasers",
+      rows: [
+        { feature: "Height", ours: "27 cm, tabletop", others: "35, 38 and 120 cm" },
+        { feature: "Weight", ours: "30 kg", others: "25, 52 and 55 kg" },
+        { feature: "Spot size", ours: "1.44 cm²", others: "1.2 cm² on one, 1.44 cm² on two" },
+        { feature: "Maximum fluence", ours: "120 J/cm²", others: "120 J/cm²" },
+        { feature: "All skin types, including tanned", ours: "Yes", others: "Yes" },
+      ],
+      note: "Source: the comparisons of cleared 808 nm hair removal lasers in FDA 510(k) summaries K250018 (2025) and K162659. The THEIA808 weighs 32 kg when filled with water. One of the other lasers lists a faster repetition rate (15 Hz) and another a higher irradiance (600 W/cm², against 347.8 W/cm²). Newer versions may differ.",
+    },
     uses: ["Hair removal and permanent hair reduction* on all skin types (Fitzpatrick I–VI), including tanned skin"],
     models: [{ model: "THEIA808", detail: "808 nm, 1.44 cm² spot, 1–10 Hz" }],
   },
@@ -198,7 +240,7 @@ const PRODUCTS = {
     kind: "1470 nm surgical diode laser",
     slug: "velas-1470nm-surgical-diode-laser",
     k510: "K241791",
-    summary: "1470 nm systems for laser-assisted lipolysis and endovenous procedures.",
+    summary: "One 1470 nm laser for laser-assisted lipolysis and vein closure, with a dual-wavelength Pro model for practices that do more.",
     catalogSpecs: "1470 nm up to 15 W; Pro model adds 980 nm up to 30 W.",
     image: {
       src: "/devices/VELAS-II-Laser-Official.webp",
@@ -210,6 +252,74 @@ const PRODUCTS = {
     figures: [
       { value: "1470", label: "nm wavelength" },
       { value: "Up to 15", label: "watts at 1470 nm" },
+    ],
+    // From the K241791 summary, sections V and VI (tables 2 and 3).
+    highlights: [
+      {
+        title: "Two services from one laser",
+        body: "Both models are cleared for laser-assisted lipolysis and for endovenous occlusion of the greater saphenous vein.",
+      },
+      {
+        title: "Dual wavelength on the Pro",
+        body: "The VELAS Pro delivers 1470 nm up to 15 W and 980 nm up to 30 W from the same unit.",
+      },
+      {
+        title: "Three ways to fire",
+        body: "Work in continuous wave, single pulse or repeat pulse mode.",
+      },
+      {
+        title: "Set it on the screen",
+        body: "The VELAS II is controlled from a color LCD touch screen and fired with a foot switch.",
+      },
+      {
+        title: "Long pulses when you need them",
+        body: "Pulse widths run from 10 milliseconds to 10 seconds on the VELAS II, and up to 1 second on the Pro.",
+      },
+      {
+        title: "Easy to install",
+        body: "Both models run on standard 100 to 240 V power. The Pro is air cooled, so there is no water system to maintain.",
+      },
+    ],
+    // Source: tables 2 and 3 of the K241791 summary (the 1470 nm comparison
+    // devices), cross-checked with K222701, K160952 and K240747.
+    comparison: {
+      others: "Three comparable 1470 nm lasers",
+      rows: [
+        { feature: "Power at 1470 nm", ours: "Up to 15 W", others: "12 W on one, 15 W on two" },
+        { feature: "Cleared for vein closure", ours: "Yes", others: "Two of the three" },
+        { feature: "Cleared for lipolysis", ours: "Yes", others: "Two of the three" },
+        { feature: "980 nm in the same unit", ours: "Yes, on the Pro", others: "One of the three" },
+        { feature: "Continuous and pulsed", ours: "Yes", others: "Yes" },
+      ],
+      note: "Source: the comparisons of cleared diode lasers in FDA 510(k) summary K241791 (2025) and those lasers' own 510(k) summaries. Vein closure means endovenous occlusion of the greater saphenous vein in patients with superficial vein reflux. One of the other lasers lists longer pulses (30 seconds) and another faster repetition (100 Hz). Newer versions may differ.",
+    },
+    procedures: [
+      {
+        group: "Both VELAS models",
+        items: [
+          "Laser-assisted lipolysis",
+          "Endovenous occlusion of the greater saphenous vein in patients with superficial vein reflux",
+        ],
+      },
+      {
+        group: "VELAS Pro only",
+        items: [
+          "Endovascular coagulation",
+          "Vaporization, incision, excision, ablation, cutting and hemostasis, or coagulation, of soft tissue in conjunction with endoscopic equipment",
+        ],
+      },
+      {
+        group: "Specialties named for the Pro",
+        items: [
+          "Plastic surgery and dermatology",
+          "General, thoracic, spinal and pulmonary surgery",
+          "Urology and gynecology",
+          "Orthopedics, podiatry and arthroscopy",
+          "Ophthalmology, head, neck and ENT",
+          "Neurosurgery, gastroenterology and radiology",
+          "Oral surgery and dental procedures",
+        ],
+      },
     ],
     uses: [
       "Laser-assisted lipolysis",
@@ -273,9 +383,9 @@ export const LASER_PAGES: LaserPage[] = [
     specialty: "dermatology",
     slug: "aesthetic",
     name: "Aesthetic and vein lasers",
-    heading: "Aesthetic and vein lasers",
+    heading: "Hair removal, lipolysis and vein treatment",
     intro:
-      "FDA 510(k) cleared diode lasers for dermatology, aesthetic and vein practices, quoted and supported by MP MedPharma in New Jersey.",
+      "Two FDA 510(k) cleared laser systems for dermatology, aesthetic and vein practices, quoted and supported by MP MedPharma in New Jersey.",
     seoTitle: "Hair Removal, Lipolysis & Vein Lasers for Sale",
     seoDescription:
       "THEIA808 hair removal laser and VELAS 1470 nm lasers for lipolysis and vein procedures. FDA 510(k) cleared, with U.S. sales support from MP MedPharma. Request a quote.",
@@ -291,7 +401,7 @@ export const LASER_PAGES: LaserPage[] = [
 /**
  * Pages of specialties that have launched. The aesthetic page waits for the
  * Dermatology section: drop its `comingSoon` flag in src/lib/specialties.ts and
- * the page goes live and joins the sitemap.
+ * the page goes live, joins the sitemap and gets its PDF catalog.
  */
 export const LIVE_LASER_PAGES = LASER_PAGES.filter(
   (page) => !SPECIALTIES.some((specialty) => specialty.slug === page.specialty && specialty.comingSoon)
@@ -305,14 +415,15 @@ const titleCase = (text: string) => text.replace(/\b[a-z](?=[a-z]{3})/g, (letter
  * clearance number only: the catalogs carry no indications or clinical claims.
  */
 export function catalogLasers(specialty: string): CatalogProduct[] {
-  return LIVE_LASER_PAGES.filter((page) => page.specialty === specialty).flatMap((page) =>
+  return LASER_PAGES.filter((page) => page.specialty === specialty).flatMap((page) =>
     page.products.map((laser) => ({
       name: titleCase(`${laser.name} ${laser.kind}`),
       slug: laser.slug,
       path: `/lasers/${page.slug}`,
       brand: null,
       category: titleCase(page.name),
-      summary: `${laser.catalogSpecs} FDA 510(k) ${laser.k510}.`,
+      // The clearance number comes first so a long line can never cut it off.
+      summary: `FDA 510(k) ${laser.k510}. ${laser.catalogSpecs}`,
       // A one-laser page's hero is the clean cut-out of that laser.
       image: page.products.length === 1 ? page.hero.src : (laser.image?.src ?? null),
     }))

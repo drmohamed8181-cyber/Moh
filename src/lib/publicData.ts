@@ -614,7 +614,7 @@ export async function getPublicBrandSlugs(): Promise<string[]> {
   }
 }
 
-export type CatalogSpecialty = "ophthalmology" | "dental";
+export type CatalogSpecialty = "ophthalmology" | "dental" | "dermatology";
 
 export type CatalogProduct = {
   name: string;
@@ -674,5 +674,7 @@ const getListedCatalogProducts = unstable_cache(
 
 /** The listings plus the laser line, which lives in src/content/lasers.ts and not in the database. */
 export async function getCatalogProducts(specialty: CatalogSpecialty): Promise<CatalogProduct[]> {
-  return [...(await getListedCatalogProducts(specialty)), ...catalogLasers(specialty)];
+  // Dermatology has no database categories: its catalog is the laser line alone.
+  const listed = specialty === "dermatology" ? [] : await getListedCatalogProducts(specialty);
+  return [...listed, ...catalogLasers(specialty)];
 }

@@ -18,6 +18,8 @@ export type CatalogPdfProduct = {
   url: string;
   /** JPEG bytes, already scaled down; null draws a placeholder. */
   photo: Uint8Array | null;
+  /** True when there is no photo anywhere, as opposed to one that failed to load. */
+  noPhoto?: boolean;
 };
 
 export type CatalogPdfIntro = {
@@ -402,7 +404,7 @@ function drawCard(
     const h = photo.height * scale;
     page.drawImage(photo, { x: x + (CARD_W - w) / 2, y: photoBottom + (PHOTO_H - h) / 2, width: w, height: h });
   } else {
-    const label = "Photo on website";
+    const label = product.noPhoto ? "Photo available on request" : "Photo on website";
     page.drawText(label, {
       x: x + (CARD_W - fonts.regular.widthOfTextAtSize(label, 8)) / 2,
       y: photoBottom + PHOTO_H / 2 - 3,

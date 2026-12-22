@@ -181,6 +181,7 @@ async function buildPdf(
       summary: product.summary,
       url: `${SITE_URL}${product.path ?? `/products/${product.slug}`}?${utm}`,
       photo: photos[i],
+      noPhoto: product.image === null,
     })),
     logo,
     contact: { ...contact, website: "www.mpmedpharma.com", websiteUrl: `${SITE_URL}/?${utm}` },
