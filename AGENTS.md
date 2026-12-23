@@ -34,6 +34,16 @@ When syncing to a new Laser Locators list, `dealerPrice` is always set to their 
 - **New products:** list at Laser Locators' list price (MSRP).
 - A listing price the owner set by hand above Laser Locators' list price stays as it is.
 
+# Buying equipment from sellers (owner's rule, Dec 23, 2026)
+
+MP MedPharma never buys equipment on its own account. An offer to a seller (a
+"Sell your equipment" form, an email offering a unit or a whole office) is made
+only when Laser Locators (Joey) has approved buying it. Until then, replies to
+sellers may ask for photos, serial numbers, condition and authority to sell, but
+must not promise to buy or name a price. If Laser Locators is not interested,
+draft a polite decline. Never contact Laser Locators on the owner's behalf; the
+owner checks with Joey himself.
+
 # The owner's Google account
 
 The business's Google accounts (Google Search Console, Google Business Profile,
