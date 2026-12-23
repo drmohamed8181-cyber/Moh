@@ -12,7 +12,7 @@
 // Changes reach the site on the next deploy; cached pages catch up within an
 // hour, or at once after any product is saved in the admin.
 
-export const PARTNER_STOCK_UPDATED = "2026-12-10 (Laser Locators distributor list, early December 2026)";
+export const PARTNER_STOCK_UPDATED = "2026-12-23 (Laser Locators distributor list, year-end 2026)";
 
 // Our product slugs for every unit on that list. Slugs rather than the
 // partner's wording, because the matcher treats one entry's words being a
@@ -24,7 +24,6 @@ export const PARTNER_STOCK: string[] = [
   "alcon-centurion-vision-system",
   "alcon-constellation-vision-system",
   "alcon-ozil-handpiece-for-centurion-infiniti-refurbished",
-  "alcon-purepoint-532-lio",
   "alcon-vario-topolyzer",
   "alcon-wavelight-200hz-laser-cavity-refurbished",
   "alcon-wavelight-400hz-excimer",
@@ -51,6 +50,7 @@ export const PARTNER_STOCK: string[] = [
   "iridex-cyclo-g6-laser",
   "iridex-iq-532-green-laser",
   "iridex-iq-532-txcell-slit-lamp-table",
+  "iridex-iq-577-lio",
   "iridex-oculight-glx-laser-with-cso-slit-lamp-table",
   "iridex-oculight-slx-810-laser-console",
   "iridex-oculight-slx-810-laser-with-lio",
@@ -61,10 +61,13 @@ export const PARTNER_STOCK: string[] = [
   "j-j-intralase-ifs-150hz-femtosecond",
   "jj-intralase-fs60-model-2-femtosecond-laser",
   "johnson-johnson-whitestar-pro",
+  "konan-cellchek-sl-specular-microscope",
   "konan-cellchek-specular-microscope-stand-alone",
   "konan-cellchek-xl-specular-microscope",
   "laserex-lqp3106-yag-laser",
   "laserex-super-q-yag-laser",
+  "lightmed-lightlas-syl-9000-yag-laser",
+  "lumenis-aura-pt-yag-laser-lightmed",
   "lumenis-selecta-duet-slt-yag-laser-gen-1",
   "lumenis-selecta-duet-slt-yag-laser-gen-2",
   "lumenis-selecta-ii-slt-laser",
@@ -78,6 +81,7 @@ export const PARTNER_STOCK: string[] = [
   "nidek-opd-scan-iii-ark-topographer",
   "nidek-yc-1600-yag-laser",
   "nidek-yc-1800-yag-laser",
+  "oculus-pentacam-axl",
   "scican-statim-2000-g4-sterilizer-new",
   "scican-statim-5000-g4-sterilizer-new",
   "sonomed-vupad-a-scan",
@@ -102,7 +106,6 @@ export const PARTNER_STOCK: string[] = [
   "zeiss-visulas-532s-laser-with-slit-lamp-adapter",
   "zeiss-visulas-532s-lio",
   "zeiss-visulas-combi-yag-iii-532s-laser",
-  "zeiss-visulas-green-532-lio",
   "zeiss-visulas-yag-iii-laser",
   "ziemer-femto-ldv-z4-femtosecond-laser",
   "ziemer-femto-ldv-z8-femtosecond-laser",
