@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { Mail, Heart } from "lucide-react";
 import { toast } from "sonner";
-import { buildInquiryHref, formatPrice } from "@/lib/utils";
+import { buildInquiryHref, formatPrice, NO_PHOTO_IMAGE } from "@/lib/utils";
 import { useWishlistStore } from "@/store/wishlistStore";
 import { watermarkedSrc, watermarkLoader } from "@/lib/watermark";
 
@@ -64,9 +64,7 @@ export default function ProductCard({ product }: { product: Product }) {
               onError={() => (stamped ? setStampFailed(true) : setImgFailed(true))}
             />
           ) : (
-            <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-primary-50 via-white to-primary-100/50">
-              <span className="text-xs text-gray-400 font-medium uppercase tracking-wide">Photo on request</span>
-            </div>
+            <Image src={NO_PHOTO_IMAGE} alt={`${product.name}: photo available on request`} fill className="object-contain" />
           )}
 
           {/* Badges */}

@@ -6,7 +6,7 @@
     },
     {
       "path": "/api/cron/indexnow",
-      "schedule": "0 7 * * 1"
+      "schedule": "0 7 * * *"
     },
     {
       "path": "/api/cron/lead-followups",

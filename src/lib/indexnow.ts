@@ -28,6 +28,7 @@ export async function submitToIndexNow(urls: string[], host: string): Promise<In
   try {
     const response = await fetch(ENDPOINT, {
       method: "POST",
+      signal: AbortSignal.timeout(10_000),
       headers: { "Content-Type": "application/json; charset=utf-8" },
       body: JSON.stringify({
         host,

@@ -5,9 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
-import { Mail, Heart, Shield, Truck, RotateCcw, ChevronRight, ZoomIn, CheckCircle2, Camera } from "lucide-react";
+import { Mail, Heart, Shield, Truck, RotateCcw, ChevronRight, ZoomIn, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
-import { buildInquiryHref, formatPrice } from "@/lib/utils";
+import { buildInquiryHref, formatPrice, NO_PHOTO_IMAGE } from "@/lib/utils";
 import { useWishlistStore } from "@/store/wishlistStore";
 import { watermarkedSrc, watermarkLoader } from "@/lib/watermark";
 import NotifyMeButton from "@/components/product/NotifyMeButton";
@@ -116,22 +116,31 @@ export default function ProductDetail({ product }: { product: Product }) {
                 </button>
               </div>
             ) : (
-              // No photo on file yet. This used to point at /placeholder.jpg,
-              // which doesn't exist, so the page showed a broken image. Nothing
-              // stands in for a product photo here (no stock or generated
-              // image): Google requires product images to show the product.
-              <div className="aspect-square bg-gradient-to-br from-primary-50 via-white to-primary-100/60 rounded-2xl mb-4 flex flex-col items-center justify-center text-center px-8">
-                <Camera size={36} className="text-primary-300 mb-4" aria-hidden="true" />
-                <p className="text-base font-semibold text-gray-800 mb-1">Photo available on request</p>
-                <p className="text-sm text-gray-500 mb-5 max-w-xs">
-                  Ask us and we&apos;ll send photos and details of this {product.isSold ? "model" : "unit"}.
-                </p>
-                <Link
-                  href={inquiryHref}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl bg-white border border-primary-200 text-primary-700 hover:border-primary-400 hover:bg-primary-50"
-                >
-                  <Mail size={15} aria-hidden="true" /> Request photos
-                </Link>
+              // No photo on file yet: our branded "Photo available on request"
+              // card, never a stock or generated picture. It is display-only.
+              // Structured data, the sitemap and social tags read
+              // product.images, so Google never gets it as a product photo.
+              <div className="mb-4">
+                <div className="relative aspect-square rounded-2xl overflow-hidden mb-4">
+                  <Image
+                    src={NO_PHOTO_IMAGE}
+                    alt={`${product.name}: photo available on request`}
+                    fill
+                    className="object-contain"
+                    priority
+                  />
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <p className="text-sm text-gray-500">
+                    Ask us and we&apos;ll send photos and details of this {product.isSold ? "model" : "unit"}.
+                  </p>
+                  <Link
+                    href={inquiryHref}
+                    className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl bg-white border border-primary-200 text-primary-700 hover:border-primary-400 hover:bg-primary-50"
+                  >
+                    <Mail size={15} aria-hidden="true" /> Request photos
+                  </Link>
+                </div>
               </div>
             )}
             {product.images.length > 1 && (

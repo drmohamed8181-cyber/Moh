@@ -68,3 +68,9 @@ export function buildInquiryHref(product: {
   if (product.slug) params.set("product", product.slug);
   return `/contact?${params.toString()}`;
 }
+
+/**
+ * Branded card shown where a product has no photo. For display only: never put
+ * it in structured data, the sitemap or feeds, which must show the product.
+ */
+export const NO_PHOTO_IMAGE = "/devices/photo-on-request.svg";
