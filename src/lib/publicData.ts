@@ -247,14 +247,15 @@ export const getSitemapEntries = unstable_cache(
       }),
       prisma.product.findMany({
         where: { isAvailable: true, category: { slug: { notIn: HIDDEN_CATEGORY_SLUGS } } },
-        select: { slug: true, name: true, updatedAt: true, images: true },
+        select: { slug: true, name: true, updatedAt: true, images: true, category: { select: { slug: true } } },
         orderBy: { name: "asc" },
       }),
     ]);
     return { categories, products };
   },
-  // Key bumped when `name` was added, so a cached entry without it is never served.
-  ["sitemap-entries-v2"],
+  // Key bumped when a field is added (`name`, then `category`), so a cached
+  // entry without it is never served.
+  ["sitemap-entries-v3"],
   { tags: [PRODUCTS_TAG, CATEGORIES_TAG], revalidate: ONE_HOUR }
 );
 

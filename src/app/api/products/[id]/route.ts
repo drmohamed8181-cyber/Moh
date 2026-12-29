@@ -4,6 +4,7 @@ import { safeDb } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { PRODUCTS_TAG } from "@/lib/publicData";
 import { setProductWatermark } from "@/lib/watermarkAdmin";
+import { notifyProductChange, readIndexedProduct } from "@/lib/indexnowUpdates";
 
 export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
@@ -31,11 +32,13 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
       }
     }
 
+    const before = await readIndexedProduct(id);
     const product = await safeDb((db) => db.product.update({ where: { id }, data: body }));
     // The logo stamp lives in a site setting, not on the product row.
     if (product && typeof watermark === "boolean") await setProductWatermark(id, watermark);
     // Public product pages are cached; drop them so the edit is visible now.
     revalidateTag(PRODUCTS_TAG, { expire: 0 });
+    if (product) notifyProductChange(id, before);
     return NextResponse.json(product);
   } catch (error) {
     const message = error instanceof Error ? error.message : "Server error";
@@ -50,9 +53,11 @@ export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ 
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
     const { id } = await params;
-    await safeDb((db) => db.product.delete({ where: { id } }));
+    const before = await readIndexedProduct(id);
+    const deleted = await safeDb((db) => db.product.delete({ where: { id } }));
     await setProductWatermark(id, false);
     revalidateTag(PRODUCTS_TAG, { expire: 0 });
+    if (deleted) notifyProductChange(id, before);
     return NextResponse.json({ success: true });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Server error";

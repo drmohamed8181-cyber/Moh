@@ -6,6 +6,7 @@ import { auth } from "@/lib/auth";
 import { HIDDEN_CATEGORY_SLUGS } from "@/lib/specialties";
 import { PRODUCTS_TAG, readWatermarkIds } from "@/lib/publicData";
 import { setProductWatermark } from "@/lib/watermarkAdmin";
+import { notifyProductChange } from "@/lib/indexnowUpdates";
 import { LISTING_PRODUCT_SELECT, withPublicPrice } from "@/lib/productSelect";
 
 export async function GET(req: NextRequest) {
@@ -51,6 +52,7 @@ export async function POST(req: NextRequest) {
     if (product && watermark === true) await setProductWatermark(product.id, true);
     // Let the new product appear on the cached public listing/detail pages.
     revalidateTag(PRODUCTS_TAG, { expire: 0 });
+    if (product) notifyProductChange(product.id);
     return NextResponse.json(product, { status: 201 });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Server error";
