@@ -96,6 +96,9 @@ export default function ProductCard({ product }: { product: Product }) {
               {product.shortDesc}
             </p>
           )}
+          <span className="self-start whitespace-nowrap bg-primary-50 text-primary-700 text-[11px] font-medium px-2 py-1 rounded-lg">
+            Financing available
+          </span>
         </div>
       </Link>
 

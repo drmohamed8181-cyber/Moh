@@ -84,6 +84,7 @@ export default function Footer({ settings }: { settings?: FooterSettings }) {
             <p className="text-sm text-gray-400 leading-relaxed mb-5">
               Providing premium medical equipment for healthcare professionals and home users since 2010. Quality, reliability, and innovation in every product.
             </p>
+            <p className="text-sm text-gray-400 mb-5">Financing available on qualifying equipment.</p>
             {linkedin && (
               <a
                 href={linkedin}
