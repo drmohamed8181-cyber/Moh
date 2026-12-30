@@ -5,9 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
-import { Mail, Heart, Shield, Truck, RotateCcw, ChevronRight, ZoomIn, CheckCircle2 } from "lucide-react";
+import { Mail, Heart, Shield, Truck, RotateCcw, HandCoins, ChevronRight, ZoomIn, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
-import { buildInquiryHref, formatPrice, NO_PHOTO_IMAGE } from "@/lib/utils";
+import { buildFinancingHref, buildInquiryHref, formatPrice, NO_PHOTO_IMAGE } from "@/lib/utils";
 import { useWishlistStore } from "@/store/wishlistStore";
 import { watermarkedSrc, watermarkLoader } from "@/lib/watermark";
 import NotifyMeButton from "@/components/product/NotifyMeButton";
@@ -203,7 +203,7 @@ export default function ProductDetail({ product }: { product: Product }) {
             </div>
 
             {/* Pricing + Inquiry */}
-            <div className="flex items-center gap-4 mb-5 p-5 bg-gray-50 rounded-xl">
+            <div className="flex flex-wrap items-center gap-4 mb-5 p-5 bg-gray-50 rounded-xl">
               <div className="flex-1">
                 <p className="text-[11px] text-gray-400 uppercase tracking-wide font-medium mb-0.5">Pricing</p>
                 {product.isSold ? (
@@ -234,6 +234,16 @@ export default function ProductDetail({ product }: { product: Product }) {
               >
                 <Heart size={18} fill={wishlisted ? "currentColor" : "none"} />
               </button>
+              {/* Full-width row under the price. No rates, amounts or partner names here. */}
+              <div className="w-full pt-3 border-t border-gray-200">
+                <Link
+                  href={buildFinancingHref({ name: product.name, slug: product.slug, sku: product.sku })}
+                  className="inline-flex items-center gap-1.5 py-1 text-sm font-semibold text-primary-600 underline-offset-2 hover:underline"
+                >
+                  <HandCoins size={16} aria-hidden="true" /> Financing available
+                </Link>
+                <p className="text-xs text-gray-500">Ask us about flexible payment options.</p>
+              </div>
             </div>
 
             {(product.isSold || !product.isAvailable) && (
